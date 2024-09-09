@@ -1,0 +1,21 @@
+---
+title: "L07G02 Presentation"
+subtitle: "Group L07G02"
+author: "Person 1, Person 2, Person 3, Person 4 and Person 5"
+format: 
+  revealjs:
+    auto-slide: 20000
+    embed-resources: true
+---
+
+## Slide 1
+
+20 slides, 20 seconds each
+
+1.  Lead with a brief, easy to understand, **statement of your problem**. This should start with a single sentence. Use the next few sentences to justify your problem. You are answering the question that every audience will have “Why should I care and pay attention to your presentation?”
+
+2.  **Explain the data.** This gives context and lets your audience know what you are measuring.
+
+3.  **Explain the variables you will use to model your data.** This is where you zoom in on your last point as well as foreshadow your results.
+
+4.  **Present your results as a story.** This is the reason why people have stuck around for your presentation. Reward them by starting off by telling them what the big take away point e.g. increasing x will give us more money. Humans understand through story. Here you are telling a data story, be sure to present it as such.
