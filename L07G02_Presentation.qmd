@@ -1,7 +1,7 @@
 ---
 title: "L07G02 Presentation"
 subtitle: "Group L07G02"
-author: "Person 1, Person 2, Person 3, Person 4 and Person 5"
+author: "Kirsten Paschali, Samuel Davis, Ly Tran, Sanju Chen and Chengxi Duan"
 format: 
   revealjs:
     auto-slide: 20000
@@ -19,3 +19,24 @@ format:
 3.  **Explain the variables you will use to model your data.** This is where you zoom in on your last point as well as foreshadow your results.
 
 4.  **Present your results as a story.** This is the reason why people have stuck around for your presentation. Reward them by starting off by telling them what the big take away point e.g. increasing x will give us more money. Humans understand through story. Here you are telling a data story, be sure to present it as such.
+
+##slide2
+##slide3
+##slide4
+##slide5
+##slide6
+##slide7
+##slide8
+##slide9
+##slide10
+##slide11
+##slide12
+##slide13
+##slide14
+##slide15
+##slide16
+##slide17
+##slide18
+##slide19
+##slide20
+
