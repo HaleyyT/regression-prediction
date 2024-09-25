@@ -7,3 +7,9 @@ editor: visual
 ## Code:
 
 hello this is a test
+
+```{r}
+library(tidyverse)
+library(ggplot2)
+data = read.csv("SOCR_Data_BMI_Regression.csv")
+```
