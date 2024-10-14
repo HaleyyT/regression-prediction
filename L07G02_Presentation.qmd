@@ -8,35 +8,87 @@ format:
     embed-resources: true
 ---
 
-## Slide 1
+## Problem Statement
 
-20 slides, 20 seconds each
+Body fat percentage is difficult, time consuming and costly to calculate, however, it is necessary as it is a predictor of many health issues.
 
-1.  Lead with a brief, easy to understand, **statement of your problem**. This should start with a single sentence. Use the next few sentences to justify your problem. You are answering the question that every audience will have “Why should I care and pay attention to your presentation?”
+## Calculting body fat
 
-2.  **Explain the data.** This gives context and lets your audience know what you are measuring.
+- some dot points
+- maybe an image
 
-3.  **Explain the variables you will use to model your data.** This is where you zoom in on your last point as well as foreshadow your results.
+## Body fat as a measure of health 
 
-4.  **Present your results as a story.** This is the reason why people have stuck around for your presentation. Reward them by starting off by telling them what the big take away point e.g. increasing x will give us more money. Humans understand through story. Here you are telling a data story, be sure to present it as such.
+- health issues linked with body fat
 
-##slide2
-##slide3
-##slide4
-##slide5
-##slide6
-##slide7
-##slide8
-##slide9
-##slide10
-##slide11
-##slide12
-##slide13
-##slide14
-##slide15
-##slide16
-##slide17
-##slide18
-##slide19
-##slide20
+## Body Fat Data
+
+provenance of the data
+explanation of some variables
+
+## Var 1 Var 2
+
+Visulations and descriptions of key variable
+
+## Var 3 Var 4
+
+Visulations and descriptions of key variable
+
+## Assumptions
+
+- list of all assumptions
+- graphs of any assumptions checked visually
+
+## Model 1 (step-wise: backwards)
+
+- steps taken to achieve model
+- model output
+
+## Model 2 (step-wise: forwards)
+
+- steps taken to achieve model
+- model output
+
+## Model 3 (exhaustive)
+
+- steps taken to achieve model
+- model output
+
+## Final Model
+
+- decisions made to arrive on model
+
+## Final Model 
+
+Equation and explanation
+
+## Final Model - Metrics
+
+- Metrics of how the final model performs
+- explanation of what that means
+
+## Analysis
+
+- what does any of this actually mean???
+
+## Industry Use
+
+- how is this useful
+- how can it be implemented
+
+## slide17
+
+- conclusion
+
+## slide18
+
+- thank you
+
+## slide19
+
+- references
+
+## slide20
+
+- spare
 
