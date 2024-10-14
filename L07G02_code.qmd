@@ -9,9 +9,23 @@ editor: visual
 hello this is a test
 
 ```{r}
+#Importing data
 library(tidyverse)
 library(ggplot2)
 data = read.csv("SOCR_Data_BMI_Regression.csv")
+glimpse(data)
 
-# THis is a trial 
+#creating new column names
+newnames = c("Underwater_density", "Body_fat", "Age", "Height", "Weight", "Neck", "Chest", "Abdomen", "Hip", "Thigh", "Knee", "Ankle", "Bicep", "Forearm", "Wrist")
+#Implementing the column names
+colnames(data) = newnames
+
+# Visulisations of some variables
+data |> ggplot(aes(x = Underwater_density, y = Body_fat)) + geom_point()
+data |> ggplot(aes(x = Age, y = Body_fat)) + geom_point()
+data |> ggplot(aes(x = Ankle, y = Body_fat)) + geom_point()
+data |> ggplot(aes(x = Bicep, y = Body_fat)) + geom_point()
+data |> ggplot(aes(x = Chest, y = Body_fat)) + geom_point()
+data |> ggplot(aes(x = Neck, y = Body_fat)) + geom_point()
+data |> ggplot(aes(x = Hip, y = Body_fat)) + geom_point()
 ```
