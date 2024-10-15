@@ -1,4 +1,4 @@
-<<<<<<< Updated upstream
+
 ---
 title: "L07G02 Presentation"
 subtitle: "Group L07G02"
@@ -14,11 +14,9 @@ format:
 Body fat percentage is difficult, time consuming and costly to calculate, however, it is necessary as it is a predictor of many health issues.
 
 ## Calculting body fat
-- BMI is a good method for calculating body fat.
-- strong positive correlation between BMI and body fat has been reported.
-- The body fat percentage is found significantly higher at almost every BMI point.
-- $\text{BMI}= \frac{\text{Weight(kg)}}{\text{Height}^2 \text{(m)}} $
-- maybe an image
+- body fat was calculated using siris equation:
+$$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
+- Density is 
 
 
 ## Body fat as a measure of health 
@@ -40,10 +38,6 @@ Visulations and descriptions of key variable
 
 Visulations and descriptions of key variable
 
-## Assumptions
-
-- list of all assumptions
-- graphs of any assumptions checked visually
 
 ## Model 1 (step-wise: forwards)
 
@@ -60,13 +54,20 @@ Visulations and descriptions of key variable
 - steps taken to achieve model
 - model output
 
-## Final Model
-
-- decisions made to arrive on model
 
 ## Final Model 
 
 Equation and explanation
+
+## Assumptions
+
+- list of all assumptions
+- graphs of any assumptions checked visually
+
+## Final Model
+
+- decisions made to arrive on model
+
 
 ## Final Model - Metrics
 
@@ -98,4 +99,3 @@ Equation and explanation
 
 - spare
 
->>>>>>> Stashed changes
