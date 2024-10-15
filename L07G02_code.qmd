@@ -21,7 +21,6 @@ glimpse(data)
 newnames = c("Underwater_density", "Body_fat", "Age", "Height", "Weight", "Neck", "Chest", "Abdomen", "Hip", "Thigh", "Knee", "Ankle", "Bicep", "Forearm", "Wrist")
 #Implementing the column names
 colnames(data) = newnames
-colnames(data) <- tolower(colnames(data))
 summary(data)
 
 # Visulisations of some variables
@@ -37,8 +36,8 @@ data |> ggplot(aes(x = Hip, y = Body_fat)) + geom_point()
 ## Chengxi code work space
 
 ```{r}
-null_model <- lm(Pct.BF ~ 1, data = data)
-full_model <- lm(Pct.BF ~ ., data = data)
+null_model <- lm(Body_fat ~ 1, data = data)
+full_model <- lm(Body_fat ~ ., data = data)
 step_forward <- step(null_model, 
                      scope = list(lower = null_model, upper = full_model), 
                      direction = "forward", trace = "false")
@@ -56,7 +55,7 @@ $$
 ## Density and Abdomen are significant and have strongly influence on bodyfat. Because the P-value \< 0.05. Age is less significant.
 
 ```{r}
-eda_data <- data |> dplyr::select(body_fat, age)
+eda_data <- data |> dplyr::select(Body_fat, Age)
 eda_data
 ```
 
@@ -65,8 +64,8 @@ eda_data
 ```{r}
 eda_data %>%
   ggplot()+
-  geom_qq(aes(sample = age), color = "#519DE9") +
-  geom_qq_line(aes(sample = age), color = "#A30000") +
+  geom_qq(aes(sample = Age), color = "#519DE9") +
+  geom_qq_line(aes(sample = Age), color = "#A30000") +
   labs(
     title = "QQ Plot of age",
     x = "Theoretical", y = "Sample") +
@@ -74,7 +73,7 @@ eda_data %>%
 ```
 
 ```{r}
-eda_data <- data |> dplyr::select(body_fat, density)
+eda_data <- data |> dplyr::select(Body_fat, Underwater_density)
 eda_data
 ```
 
@@ -83,8 +82,8 @@ eda_data
 ```{r}
 eda_data %>%
   ggplot()+
-  geom_qq(aes(sample = density), color = "#519DE9") +
-  geom_qq_line(aes(sample = density), color = "#A30000") +
+  geom_qq(aes(sample = Underwater_density), color = "#519DE9") +
+  geom_qq_line(aes(sample = Underwater_density), color = "#A30000") +
   labs(
     title = "QQ Plot of density",
     x = "Theoretical", y = "Sample") +
@@ -92,7 +91,7 @@ eda_data %>%
 ```
 
 ```{r}
-eda_data <- data |> dplyr::select(body_fat, abdomen)
+eda_data <- data |> dplyr::select(Body_fat, Abdomen)
 eda_data
 ```
 
@@ -101,8 +100,8 @@ eda_data
 ```{r}
 eda_data %>%
   ggplot()+
-  geom_qq(aes(sample = abdomen), color = "#519DE9") +
-  geom_qq_line(aes(sample = abdomen), color = "#A30000") +
+  geom_qq(aes(sample = Abdomen), color = "#519DE9") +
+  geom_qq_line(aes(sample = Abdomen), color = "#A30000") +
   labs(
     title = "QQ Plot of abdomen",
     x = "Theoretical", y = "Sample") +
