@@ -12,6 +12,8 @@ hello this is a test
 #Importing data
 library(tidyverse)
 library(ggplot2)
+library(ggfortify)
+library(MASS)
 data = read.csv("SOCR_Data_BMI_Regression.csv")
 glimpse(data)
 
@@ -19,6 +21,8 @@ glimpse(data)
 newnames = c("Underwater_density", "Body_fat", "Age", "Height", "Weight", "Neck", "Chest", "Abdomen", "Hip", "Thigh", "Knee", "Ankle", "Bicep", "Forearm", "Wrist")
 #Implementing the column names
 colnames(data) = newnames
+colnames(data) <- tolower(colnames(data))
+summary(data)
 
 # Visulisations of some variables
 data |> ggplot(aes(x = Underwater_density, y = Body_fat)) + geom_point()
@@ -28,4 +32,163 @@ data |> ggplot(aes(x = Bicep, y = Body_fat)) + geom_point()
 data |> ggplot(aes(x = Chest, y = Body_fat)) + geom_point()
 data |> ggplot(aes(x = Neck, y = Body_fat)) + geom_point()
 data |> ggplot(aes(x = Hip, y = Body_fat)) + geom_point()
+```
+
+## Chengxi code work space
+
+```{r}
+null_model <- lm(Pct.BF ~ 1, data = data)
+full_model <- lm(Pct.BF ~ ., data = data)
+step_forward <- step(null_model, 
+                     scope = list(lower = null_model, upper = full_model), 
+                     direction = "forward", trace = "false")
+summary(step_forward)
+```
+
+$$
+\text{Pct.BF} = \beta_0 + \beta_1 \cdot \text{Density} + \beta_2 \cdot \text{Abdomen} + \beta_3 \cdot \text{Age}
+$$
+
+$$
+\text{Pct.BF} = 442.4 - 406.5 \cdot \text{Density} + 0.0576 \cdot \text{Abdomen} + 0.0118 \cdot \text{Age}
+$$
+
+## Density and Abdomen are significant and have strongly influence on bodyfat. Because the P-value \< 0.05. Age is less significant.
+
+```{r}
+eda_data <- data |> dplyr::select(body_fat, age)
+eda_data
+```
+
+# QQ Plot of age
+
+```{r}
+eda_data %>%
+  ggplot()+
+  geom_qq(aes(sample = age), color = "#519DE9") +
+  geom_qq_line(aes(sample = age), color = "#A30000") +
+  labs(
+    title = "QQ Plot of age",
+    x = "Theoretical", y = "Sample") +
+  theme_minimal()
+```
+
+```{r}
+eda_data <- data |> dplyr::select(body_fat, density)
+eda_data
+```
+
+# QQ Plot of Density
+
+```{r}
+eda_data %>%
+  ggplot()+
+  geom_qq(aes(sample = density), color = "#519DE9") +
+  geom_qq_line(aes(sample = density), color = "#A30000") +
+  labs(
+    title = "QQ Plot of density",
+    x = "Theoretical", y = "Sample") +
+  theme_minimal()
+```
+
+```{r}
+eda_data <- data |> dplyr::select(body_fat, abdomen)
+eda_data
+```
+
+# QQ Plot of Density
+
+```{r}
+eda_data %>%
+  ggplot()+
+  geom_qq(aes(sample = abdomen), color = "#519DE9") +
+  geom_qq_line(aes(sample = abdomen), color = "#A30000") +
+  labs(
+    title = "QQ Plot of abdomen",
+    x = "Theoretical", y = "Sample") +
+  theme_minimal()
+```
+
+```{r}
+library(lmSubsets)
+exh <- lmSubsets(body_fat ~ ., data = data, nbest = 15)
+
+plot(exh)
+
+```
+
+# Sam's Code for Backward Selection Process
+
+```{r}
+full_model <- lm(BodyFatSiriEqu ~ ., data = data_BMI)
+step_backward <- step(full_model, direction = "backward", trace = FALSE)
+summary(step_backward)
+```
+
+We have used backwards selection above to remove any variables that are not significant from the full model. This process involves iteratively removing the least infomrative variable by using the value of the AIC.
+
+From the output, we can see that the variables that are used in the final model after the process of backward selection are UnderwaterDensity, Age and ChestCircumf (chest circumference).
+
+```{r}
+backward_selection_model <- lm(formula = BodyFatSiriEqu ~ UnderwaterDensity + Age + ChestCircumf, data = data_BMI)
+autoplot(backward_selection_model, which = 1:2)
+```
+
+1.  Linearity
+
+-   Looking at the Residual vs Fitted plot, the points are mostly scattered fairly evenly about the residuals = 0 horizontal line. However, for large fitted values, we can see that there is a small curvature of the blue line that may indicate non-linearity. Despite this, we can say that the linearity assumption is satisfied.
+
+2.  Independence
+
+-   Checking for the independence between the errors can be done by checking whether the observations are independent from one another. There does not seem to be an indication that the subjects are related to one another, however, we can never know this for sure. Additionally, there is no before-and-after experiment, so it is most likely that there are no relations between subjects. Hence, we can make a resonable assumption that the observations are independent to one another, and so the errors are independent to each other as well.
+
+3.  Homoscedasticity
+
+-   Looking at the Residual vs Fitted plot, the spread of the residual looks fairly constant across the range of fitted values. However, if we were being particular, there is a very slight increase in the spread of the data points as the fitted values increase. However, this increase is not significant, indicating that homoscediasticity is mostly satisfied.
+
+4.  Normality
+
+-   Looking at the normal QQ plot, the majority of the data points lie on the diagonal line, however, there are only a couple of points in the extreme values that deviate from this diagonal line. Hence, the normality assummption for the residuals is reasonably well satisfied (Tarr, 2024). Additionally, the large sample size allows the Central Limit Theorem to kick in to give us approximately valid inferences (Tarr, 2024)
+
+# Shanju's code for exhaustive searches
+
+```{r}
+install.packages("leaps")
+library(leaps)
+exh_model=regsubsets(BodyFatSiriEqu~.,data = data,nvmax =NULL,method="exhaustive")
+exh_model
+```
+
+# calculate BIC value and plot it (find UnderwaterDensity and Abdomen2Circumf are significant)
+
+```{r}
+bic_values <- summary(exh_model)$bic  
+bic_values
+model_sizes=1:length(bic_values)
+bic=data.frame(size=model_sizes,BIC=bic_values)
+
+ggplot(data=bic,aes(x=size,y=BIC))+
+  geom_line()+
+  geom_point()
+```
+
+# create four models (linear-linear,linear-log,log-linear,log-log)
+
+```{r}
+lm=lm(BodyFatSiriEqu~UnderwaterDensity+Abdomen2Circumf,data = data)
+summary(lm)
+
+data=data%>%
+  mutate(logbodyfat=log(BodyFatSiriEqu))%>%
+  filter(!is.infinite(logbodyfat))
+lm2=lm(logbodyfat~UnderwaterDensity+Abdomen2Circumf,data = data)
+summary(lm2)
+
+data=data%>%
+  mutate(logUnderwaterDensity=log(UnderwaterDensity))
+lm3=lm(BodyFatSiriEqu~logUnderwaterDensity+Abdomen2Circumf,data=data)
+summary(lm3)
+
+lm4=lm(logbodyfat~logUnderwaterDensity+Abdomen2Circumf,data=data)
+summary(lm4)
 ```
