@@ -92,3 +92,102 @@ Equation and explanation
 
 - spare
 
+
+
+
+----------
+## Chengxi code work space
+```{r}
+library(MASS)
+library(tidyverse)
+data <- read.csv("bodyfat.txt", header=TRUE, sep="")
+
+```
+
+
+```{r}
+null_model <- lm(Pct.BF ~ 1, data = data)
+full_model <- lm(Pct.BF ~ ., data = data)
+step_forward <- step(null_model, 
+                     scope = list(lower = null_model, upper = full_model), 
+                     direction = "forward", trace = "false")
+summary(step_forward)
+```
+
+$$
+\text{Pct.BF} = \beta_0 + \beta_1 \cdot \text{Density} + \beta_2 \cdot \text{Abdomen} + \beta_3 \cdot \text{Age}
+$$
+
+$$
+\text{Pct.BF} = 442.4 - 406.5 \cdot \text{Density} + 0.0576 \cdot \text{Abdomen} + 0.0118 \cdot \text{Age}
+$$
+
+## clean data
+```{r}
+colnames(data) <- tolower(colnames(data))
+colnames(data)[colnames(data) == "pct.bf"] <- "body_fat"
+summary(data)
+```
+
+
+## Density and Abdomen are significant and have strongly influence on bodyfat. Because the P-value < 0.05. Age is less significant. 
+
+```{r}
+eda_data <- data |> dplyr::select(body_fat, age)
+eda_data
+```
+# QQ Plot of age
+```{r}
+eda_data %>%
+  ggplot()+
+  geom_qq(aes(sample = age), color = "#519DE9") +
+  geom_qq_line(aes(sample = age), color = "#A30000") +
+  labs(
+    title = "QQ Plot of age",
+    x = "Theoretical", y = "Sample") +
+  theme_minimal()
+```
+
+```{r}
+eda_data <- data |> dplyr::select(body_fat, density)
+eda_data
+```
+
+# QQ Plot of Density
+```{r}
+eda_data %>%
+  ggplot()+
+  geom_qq(aes(sample = density), color = "#519DE9") +
+  geom_qq_line(aes(sample = density), color = "#A30000") +
+  labs(
+    title = "QQ Plot of density",
+    x = "Theoretical", y = "Sample") +
+  theme_minimal()
+```
+
+```{r}
+eda_data <- data |> dplyr::select(body_fat, abdomen)
+eda_data
+```
+
+# QQ Plot of Density
+```{r}
+eda_data %>%
+  ggplot()+
+  geom_qq(aes(sample = abdomen), color = "#519DE9") +
+  geom_qq_line(aes(sample = abdomen), color = "#A30000") +
+  labs(
+    title = "QQ Plot of abdomen",
+    x = "Theoretical", y = "Sample") +
+  theme_minimal()
+```
+
+
+```{r}
+library(lmSubsets)
+exh <- lmSubsets(body_fat ~ ., data = data, nbest = 15)
+
+plot(exh)
+
+```
+
