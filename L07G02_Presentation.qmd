@@ -232,3 +232,42 @@ autoplot(backward_selection_model, which = 1:2)
 - Looking at the normal QQ plot, the majority of the data points lie on the diagonal line, however, there are only a couple of points in the extreme values that deviate from this diagonal line. Hence, the normality assummption for the residuals is reasonably well satisfied (Tarr, 2024). Additionally, the large sample size allows the Central Limit Theorem to kick in to give us approximately valid inferences (Tarr, 2024)
 
 
+
+# Shanju's code for exhaustive searches
+
+```{r}
+install.packages("leaps")
+library(leaps)
+exh_model=regsubsets(BodyFatSiriEqu~.,data = data,nvmax =NULL,method="exhaustive")
+exh_model
+```
+# calculate BIC value and plot it (find UnderwaterDensity and Abdomen2Circumf are significant)
+```{r}
+bic_values <- summary(exh_model)$bic  
+bic_values
+model_sizes=1:length(bic_values)
+bic=data.frame(size=model_sizes,BIC=bic_values)
+
+ggplot(data=bic,aes(x=size,y=BIC))+
+  geom_line()+
+  geom_point()
+```
+# create four models (linear-linear,linear-log,log-linear,log-log)
+```{r}
+lm=lm(BodyFatSiriEqu~UnderwaterDensity+Abdomen2Circumf,data = data)
+summary(lm)
+
+data=data%>%
+  mutate(logbodyfat=log(BodyFatSiriEqu))%>%
+  filter(!is.infinite(logbodyfat))
+lm2=lm(logbodyfat~UnderwaterDensity+Abdomen2Circumf,data = data)
+summary(lm2)
+
+data=data%>%
+  mutate(logUnderwaterDensity=log(UnderwaterDensity))
+lm3=lm(BodyFatSiriEqu~logUnderwaterDensity+Abdomen2Circumf,data=data)
+summary(lm3)
+
+lm4=lm(logbodyfat~logUnderwaterDensity+Abdomen2Circumf,data=data)
+summary(lm4)
+```
