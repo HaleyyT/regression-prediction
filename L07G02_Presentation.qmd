@@ -39,12 +39,12 @@ Visulations and descriptions of key variable
 - list of all assumptions
 - graphs of any assumptions checked visually
 
-## Model 1 (step-wise: backwards)
+## Model 1 (step-wise: forwards)
 
 - steps taken to achieve model
 - model output
 
-## Model 2 (step-wise: forwards)
+## Model 2 (step-wise: backwards)
 
 - steps taken to achieve model
 - model output
@@ -100,6 +100,7 @@ Equation and explanation
 ```{r}
 library(MASS)
 library(tidyverse)
+library(ggfortify)
 data <- read.csv("bodyfat.txt", header=TRUE, sep="")
 
 ```
@@ -190,4 +191,44 @@ exh <- lmSubsets(body_fat ~ ., data = data, nbest = 15)
 plot(exh)
 
 ```
+
+
+
+
+# Sam's Code for Backward Selection Process
+
+```{r}
+full_model <- lm(BodyFatSiriEqu ~ ., data = data_BMI)
+step_backward <- step(full_model, direction = "backward", trace = FALSE)
+summary(step_backward)
+```
+
+We have used backwards selection above to remove any variables that are not significant from the full model. This process involves iteratively removing the least infomrative variable by using the value of the AIC. 
+
+From the output, we can see that the variables that are used in the final model after the process of backward selection are UnderwaterDensity, Age and ChestCircumf (chest circumference). 
+
+
+
+```{r}
+backward_selection_model <- lm(formula = BodyFatSiriEqu ~ UnderwaterDensity + Age + ChestCircumf, data = data_BMI)
+autoplot(backward_selection_model, which = 1:2)
+```
+
+
+
+
+1. Linearity
+
+- Looking at the Residual vs Fitted plot, the points are mostly scattered fairly evenly about the residuals = 0 horizontal line. However, for large fitted values, we can see that there is a small curvature of the blue line that may indicate non-linearity. Despite this, we can say that the linearity assumption is satisfied.
+
+2. Independence
+- Checking for the independence between the errors can be done by checking whether the observations are independent from one another. There does not seem to be an indication that the subjects are related to one another, however, we can never know this for sure. Additionally, there is no before-and-after experiment, so it is most likely that there are no relations between subjects. Hence, we can make a resonable assumption that the observations are independent to one another, and so the errors are independent to each other as well. 
+
+
+3. Homoscedasticity
+- Looking at the Residual vs Fitted plot, the spread of the residual looks fairly constant across the range of fitted values. However, if we were being particular, there is a very slight increase in the spread of the data points as the fitted values increase. However, this increase is not significant, indicating that homoscediasticity is mostly satisfied. 
+
+4. Normality
+- Looking at the normal QQ plot, the majority of the data points lie on the diagonal line, however, there are only a couple of points in the extreme values that deviate from this diagonal line. Hence, the normality assummption for the residuals is reasonably well satisfied (Tarr, 2024). Additionally, the large sample size allows the Central Limit Theorem to kick in to give us approximately valid inferences (Tarr, 2024)
+
 
