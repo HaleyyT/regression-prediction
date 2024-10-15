@@ -14,13 +14,18 @@ format:
 Body fat percentage is difficult, time consuming and costly to calculate, however, it is necessary as it is a predictor of many health issues.
 
 ## Calculting body fat
-
-- some dot points
+- BMI is a good method for calculating body fat.
+- strong positive correlation between BMI and body fat has been reported.
+- The body fat percentage is found significantly higher at almost every BMI point.
+- $\text{BMI}= \frac{\text{Weight(kg)}}{\text{Height}^2 \text{(m)}} $
 - maybe an image
+
 
 ## Body fat as a measure of health 
 
-- health issues linked with body fat
+- Body fat is the predictor of various health issues, such as cancers, diabetes, cardiovascular disease, and dementia.
+- The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world
+
 
 ## Body Fat Data
 
@@ -46,109 +51,6 @@ Visulations and descriptions of key variable
 - model output
 
 ## Model 2 (step-wise: backwards)
-
-- steps taken to achieve model
-- model output
-
-## Model 3 (exhaustive)
-
-- steps taken to achieve model
-- model output
-
-## Final Model
-
-- decisions made to arrive on model
-
-## Final Model 
-
-Equation and explanation
-
-## Final Model - Metrics
-
-- Metrics of how the final model performs
-- explanation of what that means
-
-## Analysis
-
-- what does any of this actually mean???
-
-## Industry Use
-
-- how is this useful
-- how can it be implemented
-
-## slide17
-
-- conclusion
-
-## slide18
-
-- thank you
-
-## slide19
-
-- references
-
-## slide20
-
-- spare
-
-
-
-
-----------
-=======
----
-title: "L07G02 Presentation"
-subtitle: "Group L07G02"
-author: "Kirsten Paschali, Samuel Davis, Ly Tran, Sanju Chen and Chengxi Duan"
-format: 
-  revealjs:
-    auto-slide: 20000
-    embed-resources: true
----
-
-## Problem Statement
-
-Body fat percentage is difficult, time consuming and costly to calculate, however, it is necessary as it is a predictor of many health issues.
-
-## Calculting body fat
-- BMI is a good method for calculating body fat.
-- strong positive correlation between BMI and body fat has been reported.
-- The body fat percentage is found significantly higher at almost every BMI point.
-- $\text{BMI}= \frac{\text{Weight(kg)}}{\text{Height}^2 \text{(m)}} $
-- maybe an image
-
-
-## Body fat as a measure of health 
-
-- Body fat is the predictor of various health issues, such as cancers, diabetes, cardiovascular disease, and dementia.
-- The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world
-
-## Body Fat Data
-
-provenance of the data
-explanation of some variables
-
-## Var 1 Var 2
-
-Visulations and descriptions of key variable
-
-## Var 3 Var 4
-
-Visulations and descriptions of key variable
-
-## Assumptions
-
-- list of all assumptions
-- graphs of any assumptions checked visually
-
-## Model 1 (step-wise: backwards)
-
-- steps taken to achieve model
-- model output
-
-## Model 2 (step-wise: forwards)
 
 - steps taken to achieve model
 - model output
