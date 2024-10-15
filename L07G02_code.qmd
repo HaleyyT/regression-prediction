@@ -110,7 +110,7 @@ eda_data %>%
 
 ```{r}
 library(lmSubsets)
-exh <- lmSubsets(body_fat ~ ., data = data, nbest = 15)
+exh <- lmSubsets(Body_fat ~ ., data = data, nbest = 15)
 
 plot(exh)
 
@@ -119,7 +119,7 @@ plot(exh)
 # Sam's Code for Backward Selection Process
 
 ```{r}
-full_model <- lm(BodyFatSiriEqu ~ ., data = data_BMI)
+full_model <- lm(Body_fat ~ ., data = data)
 step_backward <- step(full_model, direction = "backward", trace = FALSE)
 summary(step_backward)
 ```
@@ -129,7 +129,7 @@ We have used backwards selection above to remove any variables that are not sign
 From the output, we can see that the variables that are used in the final model after the process of backward selection are UnderwaterDensity, Age and ChestCircumf (chest circumference).
 
 ```{r}
-backward_selection_model <- lm(formula = BodyFatSiriEqu ~ UnderwaterDensity + Age + ChestCircumf, data = data_BMI)
+backward_selection_model <- lm(formula = Body_fat ~ Underwater_density + Age + Chest, data = data)
 autoplot(backward_selection_model, which = 1:2)
 ```
 
@@ -154,7 +154,7 @@ autoplot(backward_selection_model, which = 1:2)
 ```{r}
 install.packages("leaps")
 library(leaps)
-exh_model=regsubsets(BodyFatSiriEqu~.,data = data,nvmax =NULL,method="exhaustive")
+exh_model=regsubsets(Body_fat~.,data = data,nvmax =NULL,method="exhaustive")
 exh_model
 ```
 
@@ -174,20 +174,20 @@ ggplot(data=bic,aes(x=size,y=BIC))+
 # create four models (linear-linear,linear-log,log-linear,log-log)
 
 ```{r}
-lm=lm(BodyFatSiriEqu~UnderwaterDensity+Abdomen2Circumf,data = data)
+lm=lm(Body_fat~Underwater_density+Abdomen,data = data)
 summary(lm)
 
 data=data%>%
-  mutate(logbodyfat=log(BodyFatSiriEqu))%>%
+  mutate(logbodyfat=log(Body_fat))%>%
   filter(!is.infinite(logbodyfat))
-lm2=lm(logbodyfat~UnderwaterDensity+Abdomen2Circumf,data = data)
+lm2=lm(logbodyfat~Underwater_density+Underwater_density,data = data)
 summary(lm2)
 
 data=data%>%
-  mutate(logUnderwaterDensity=log(UnderwaterDensity))
-lm3=lm(BodyFatSiriEqu~logUnderwaterDensity+Abdomen2Circumf,data=data)
+  mutate(logUnderwaterDensity=log(Underwater_density))
+lm3=lm(Body_fat~logUnderwaterDensity+Abdomen,data=data)
 summary(lm3)
 
-lm4=lm(logbodyfat~logUnderwaterDensity+Abdomen2Circumf,data=data)
+lm4=lm(logbodyfat~logUnderwaterDensity+Abdomen,data=data)
 summary(lm4)
 ```
