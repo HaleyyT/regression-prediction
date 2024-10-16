@@ -177,23 +177,22 @@ ggplot(data=bic,aes(x=size,y=BIC))+
   geom_point()
 ```
 
-# create four models (linear-linear,linear-log,log-linear,log-log)
+# create model
 
 ```{r}
 lm=lm(Body_fat~Underwater_density+Abdomen,data = data)
 summary(lm)
 
-data=data%>%
-  mutate(logbodyfat=log(Body_fat))%>%
-  filter(!is.infinite(logbodyfat))
-lm2=lm(logbodyfat~Underwater_density+Underwater_density,data = data)
-summary(lm2)
-
-data=data%>%
-  mutate(logUnderwaterDensity=log(Underwater_density))
-lm3=lm(Body_fat~logUnderwaterDensity+Abdomen,data=data)
-summary(lm3)
-
-lm4=lm(logbodyfat~logUnderwaterDensity+Abdomen,data=data)
-summary(lm4)
+library(ggfortify)
+autoplot(lm,which = 1:2)+
+  ylim(-1, 1)
+  
+ 
+ Linearity: The residuals are mostly distributed around the line where the residual is equal to 0, but the blue line is curved. There may be a nonlinear relationship.
+ 
+ Independence: Observations are independent and not related to each other.
+ 
+ Homoskedasticity: Some of the residuals increase as the fitted values increase, indicating that there may be a violation of the homoskedasticity assumption.
+ 
+ Normality: According to the QQ plot, most of the points are located along the line of the normal distribution, which basically conforms to a normal distribution.
 ```
