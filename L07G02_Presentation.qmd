@@ -2,7 +2,7 @@
 ---
 title: "L07G02 Presentation"
 subtitle: "Group L07G02"
-author: "Kirsten Paschali, Samuel Davis, Ly Tran, Sanju Chen and Chengxi Duan"
+author: "Kirsten Paschali, Samuel Davis, Ly My Hoa Tran, Sanju Chen and Chengxi Duan"
 format: 
   revealjs:
     auto-slide: 20000
@@ -60,8 +60,13 @@ Equation and explanation
 
 ## Assumptions
 
-- list of all assumptions
-- graphs of any assumptions checked visually
+- Linearity: No upward or downward curve pattern
+- Homoskedasticity: Residuals do not varies much over the range of fitted values
+- Normality: The points are mostly close to the reference line, indicate normality
+
+```{r plots, echo = FALSE, out.width= '70%', out.height= '45%', fig.cap = ".", fig.show='hold', fig.align='center'} 
+knitr::include_graphics("autoplot/assumption_backward.png")
+```
 
 ## Final Model
 
