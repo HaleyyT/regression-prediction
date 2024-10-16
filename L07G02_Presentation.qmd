@@ -16,7 +16,7 @@ Body fat percentage is difficult, time consuming and costly to calculate, howeve
 ## Calculting body fat
 - body fat was calculated using siris equation:
 $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
-- Density is 
+- Density is calculated via comparison of weight in air and water
 
 
 ## Body fat as a measure of health 
@@ -25,10 +25,9 @@ $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 - The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world
 
 
-## Body Fat Data
+## Body Fat Dataset
 
-provenance of the data
-explanation of some variables
+Data was obtained via SOCR and contains the underwater density, body fat percentage and 
 
 ## Var 1 Var 2
 
