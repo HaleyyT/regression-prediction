@@ -21,9 +21,9 @@ $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 
 ## Body fat as a measure of health 
 
-- Body fat is the predictor of various health issues, such as cancers, diabetes, cardiovascular disease, and dementia.
-- The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world
-
+- Body fat indicates various health issues, such as cancers, diabetes, cardiovascular disease, and dementia.
+- The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world.
+- Therefore, we perform linear regression to find good predictors for body fat.
 
 ## Body Fat Dataset
 
