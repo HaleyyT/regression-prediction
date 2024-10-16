@@ -21,10 +21,11 @@ glimpse(data)
 newnames = c("Underwater_density", "Body_fat", "Age", "Height", "Weight", "Neck", "Chest", "Abdomen", "Hip", "Thigh", "Knee", "Ankle", "Bicep", "Forearm", "Wrist")
 #Implementing the column names
 colnames(data) = newnames
+data = dplyr::select(data,-1)
 summary(data)
 
 # Visulisations of some variables
-data |> ggplot(aes(x = Underwater_density, y = Body_fat)) + geom_point()
+#data |> ggplot(aes(x = Underwater_density, y = Body_fat)) + geom_point()
 data |> ggplot(aes(x = Age, y = Body_fat)) + geom_point()
 data |> ggplot(aes(x = Ankle, y = Body_fat)) + geom_point()
 data |> ggplot(aes(x = Bicep, y = Body_fat)) + geom_point()
@@ -45,12 +46,17 @@ summary(step_forward)
 ```
 
 $$
-\text{Pct.BF} = \beta_0 + \beta_1 \cdot \text{Density} + \beta_2 \cdot \text{Abdomen} + \beta_3 \cdot \text{Age}
+\text{Body_fat} = \beta_0 + \beta_1 \cdot \text{Abdomen} + \beta_2 \cdot \text{Weight} + \beta_3 \cdot \text{Wrist} + \beta_4 \cdot \text{Forearm} + \beta_5 \cdot \text{Neck} + \beta_6 \cdot \text{Age} + \beta_7 \cdot \text{Thigh} + \beta_8 \cdot \text{Hip}
 $$
 
 $$
-\text{Pct.BF} = 442.4 - 406.5 \cdot \text{Density} + 0.0576 \cdot \text{Abdomen} + 0.0118 \cdot \text{Age}
+\text{Pct.BF} = -22.66 + 0.94 \cdot \text{Abdomen} - 0.19 \cdot \text{Weight} - 1.54 \cdot \text{Wrist} + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck} + 0.07 \cdot \text{Age} + 0.30 \cdot \text{Thigh} - 0.20 \cdot \text{Hip}
 $$
+
+```{r}
+forward_selection_model <- lm(formula = Body_fat ~  Abdomen + Weight + Wrist + Forearm + Neck + Age + Thigh + Hip, data = data)
+autoplot(forward_selection_model, which = 1:2)
+```
 
 ## Density and Abdomen are significant and have strongly influence on bodyfat. Because the P-value \< 0.05. Age is less significant.
 
@@ -73,21 +79,21 @@ eda_data %>%
 ```
 
 ```{r}
-eda_data <- data |> dplyr::select(Body_fat, Underwater_density)
-eda_data
+#eda_data <- data |> dplyr::select(Body_fat, Underwater_density)
+#eda_data
 ```
 
 # QQ Plot of Density
 
 ```{r}
-eda_data %>%
-  ggplot()+
-  geom_qq(aes(sample = Underwater_density), color = "#519DE9") +
-  geom_qq_line(aes(sample = Underwater_density), color = "#A30000") +
-  labs(
-    title = "QQ Plot of density",
-    x = "Theoretical", y = "Sample") +
-  theme_minimal()
+#eda_data %>%
+#  ggplot()+
+#  geom_qq(aes(sample = Underwater_density), color = "#519DE9") +
+#  geom_qq_line(aes(sample = Underwater_density), color = "#A30000") +
+#  labs(
+#    title = "QQ Plot of density",
+#    x = "Theoretical", y = "Sample") +
+#  theme_minimal()
 ```
 
 ```{r}
@@ -95,7 +101,7 @@ eda_data <- data |> dplyr::select(Body_fat, Abdomen)
 eda_data
 ```
 
-# QQ Plot of Density
+# QQ Plot of Abdomen
 
 ```{r}
 eda_data %>%
@@ -129,7 +135,7 @@ We have used backwards selection above to remove any variables that are not sign
 From the output, we can see that the variables that are used in the final model after the process of backward selection are UnderwaterDensity, Age and ChestCircumf (chest circumference).
 
 ```{r}
-backward_selection_model <- lm(formula = Body_fat ~ Underwater_density + Age + Chest, data = data)
+backward_selection_model <- lm(formula = Body_fat ~  Age + Chest, data = data)
 autoplot(backward_selection_model, which = 1:2)
 ```
 
