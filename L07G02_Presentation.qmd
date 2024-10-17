@@ -27,15 +27,16 @@ $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 
 ## Body Fat Dataset
 
-Data was obtained via SOCR and contains the underwater density, body fat percentage and 
+Data was obtained via SOCR and contains the underwater density, body fat percentage,age, height, weight and the circumference of multiple body parts for 252 men. The underwater density was excluded for use in this analysis and model formation as it is used to calculate the body fat percentage.
+![](human.jpg){.absolute bottom=10 right=10 width="370" height="325"}
 
-## Var 1 Var 2
+---
 
-Visulations and descriptions of key variable
+![](vis1.png)
 
-## Var 3 Var 4
+---
 
-Visulations and descriptions of key variable
+![](vis2.png)
 
 
 ## Model 1 (step-wise: forwards)
@@ -60,9 +61,6 @@ Equation and explanation
 
 ## Assumptions
 
-- Linearity: No upward or downward curve pattern
-- Homoskedasticity: Residuals do not varies much over the range of fitted values
-- Normality: The points are mostly close to the reference line, indicate normality
 
 ```{r plots, echo = FALSE, out.width= '70%', out.height= '45%', fig.cap = ".", fig.show='hold', fig.align='center'} 
 knitr::include_graphics("autoplot/assumption_backward.png")
