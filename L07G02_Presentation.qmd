@@ -24,14 +24,18 @@ Body fat percentage is difficult, time consuming and costly to calculate, howeve
 $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 - Density is calculated via comparison of weight in air and water
 
-
+::: {.notes}
+Body fat is difficult and costly to measure and typically requires extensive scans, as a result it is often obtained via calculations from other data such as siris equation. [state equation]. Body density for use in this equation is gained via the difference of weight in air and water. Hence, it is still difficult to obtain.
+:::
 
 ## Final Model 
 
 $$
 \text{% Body Fat} = -22.66 + 0.94 \cdot \text{Abdomen} - 0.19 \cdot \text{Weight} $$
 $$- 1.54 \cdot \text{Wrist}  + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck} + 0.07 \cdot \text{Age}$$
-
+::: {.notes}
+We have come up with a model to predict body fat percentage to remove the need for complicated, time consuming and costly procedures. [read model]
+:::
 
 ## Dataset
 
@@ -44,6 +48,9 @@ $$- 1.54 \cdot \text{Wrist}  + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck
 - weight
 - circumference of multiple body parts 
 ![](human.jpg){.absolute top=25 right=1 width="400" height="450"}
+::: {.notes}
+The data used for the creation of the model was obtained from SOCR and contained the data taken from 252 men. The following variables were includes [list variables with refrence to image]
+:::
 
 
 ## Model 1 --> step-wise: backwards
@@ -56,6 +63,10 @@ $$- 1.54 \cdot \text{Wrist}  + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck
   4. Ankle
   5. Bicep
 - INSERT GRAPHIC TO RIGHT
+
+::: {.notes}
+Before arriving on our final model we created various models, the first was a backwards step wise model. We started with all variables and the least significant variables were removed leaving us with xyz.
+:::
 
 ## Model 2 - step-wise: forwards
 
@@ -70,18 +81,30 @@ $$- 1.54 \cdot \text{Wrist}  + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck
   8. Hip 
 - INSERT MODEL GRAPHIC TO RIGHT
 
+::: {.notes}
+next we did a forwards stepwise model, where we started with the null and added the following variables
+:::
+
 ## Model 3 - exhaustive
 
 ![](exhaust.jpeg){fig-align="center"}
+::: {.notes}
+We also created an exhaustive model. As can be seen by the red box we arrived at the same model
+:::
+
 
 ---
 
 ![](vis1.png){fig-align="center"}
-
+::: {.notes}
+Speaker notes go here.
+:::
 ---
 
 ![](vis2.png){fig-align="center"}
-
+::: {.notes}
+Speaker notes go here.
+:::
 ## Assumptions
 
 
@@ -89,17 +112,23 @@ $$- 1.54 \cdot \text{Wrist}  + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck
 knitr::include_graphics("autoplot/assumption_backward.png")
 ```
 
-
+::: {.notes}
+Speaker notes go here.
+:::
 ## Final Model - Metrics
 
 ![](Model_metrics.png)
-
+::: {.notes}
+Speaker notes go here.
+:::
 ## Industry Use
 
 - collect measurements at doctors office
 - model predicts body fat percentage
 - can identify risks of various diseases 
-
+::: {.notes}
+Speaker notes go here.
+:::
 ## slide17
 
 - conclusion
