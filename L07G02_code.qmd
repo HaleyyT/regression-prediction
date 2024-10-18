@@ -58,6 +58,28 @@ forward_selection_model <- lm(formula = Body_fat ~  Abdomen + Weight + Wrist + F
 autoplot(forward_selection_model, which = 1:2)
 ```
 
+```{r}
+data |>
+  pivot_longer(cols = -Body_fat, names_to = "variable", values_to = "value") |>
+  ggplot(aes(x = value, y = Body_fat)) +
+  geom_point(alpha = 0.1) +
+  geom_smooth(method = "lm", se = FALSE, color = "blue") +
+  facet_wrap(~ variable, scales = "free_x") +
+  theme_bw(base_size = 10) +
+  labs(title = "Scatter plot and regression line in relation to Body_fat", x = "Independent variable value", y = "Body_fat")
+```
+
+```{r}
+data_new <- data |>
+  pivot_longer(cols = everything(), names_to = "variable", values_to = "value")
+
+ggplot(data_new, aes(x = value)) +
+  geom_histogram(bins = 30, fill = "skyblue", color = "black", alpha = 0.7) +
+  facet_wrap(~ variable, scales = "free") +
+  theme_bw() +
+  labs(title = "variable distribution", x = "value", y = "times")
+```
+
 ## Density and Abdomen are significant and have strongly influence on bodyfat. Because the P-value \< 0.05. Age is less significant.
 
 ```{r}
