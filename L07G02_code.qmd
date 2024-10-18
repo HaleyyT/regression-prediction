@@ -38,16 +38,16 @@ summary(data)
 
 #First 4 plots (abdomen, wrist, weight, forearm)
 abfat = data |> ggplot(aes(x = Abdomen, y = Body_fat)) + geom_point(colour="yellow3") +
-  geom_smooth(method="lm" , color="yellow2", se=FALSE) + ylab("Body Fat (%)") 
+  geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 wristfat = data |> ggplot(aes(x = Wrist, y = Body_fat)) + geom_point(colour="mediumorchid4") +
-  geom_smooth(method="lm" , color="mediumorchid3", se=FALSE) + ylab("Body Fat (%)") 
+  geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 weightfat = data |> ggplot(aes(x = Weight, y = Body_fat)) + geom_point(colour="tomato4") +
-  geom_smooth(method="lm" , color="tomato3", se=FALSE) + ylab("Body Fat (%)") 
+  geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 armfat = data |> ggplot(aes(x = Forearm, y = Body_fat)) + geom_point(colour="chocolate2") +
-  geom_smooth(method="lm" , color="chocolate1", se=FALSE) + ylab("Body Fat (%)") 
+  geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 #creating a 2x2 grid for 4 plots
 p = plot_grid(abfat, wristfat, weightfat, armfat)
@@ -57,16 +57,16 @@ ggsave("vis1.png")
 
 # next 4 plots: neck, age, thigh, hip
 neckfat = data |> ggplot(aes(x = Neck, y = Body_fat)) + geom_point(colour="dodgerblue2") +
-  geom_smooth(method="lm" , color="dodgerblue1", se=FALSE) + ylab("Body Fat (%)") 
+  geom_smooth(method="lm" ,color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 agefat = data |> ggplot(aes(x = Age, y = Body_fat)) + geom_point(colour="dimgrey") +
-  geom_smooth(method="lm" , color="grey", se=FALSE) + ylab("Body Fat (%)") 
+  geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 thighfat = data |> ggplot(aes(x = Thigh, y = Body_fat)) + geom_point(colour="blue4") +
-  geom_smooth(method="lm" , color="blue3", se=FALSE) + ylab("Body Fat (%)") 
+  geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 hipfat = data |> ggplot(aes(x = Hip, y = Body_fat)) + geom_point(colour="darkgoldenrod2") +
-  geom_smooth(method="lm" , color="darkgoldenrod3", se=FALSE) + ylab("Body Fat (%)") 
+  geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 #creating a 2x2 grid for 4 plots
 p2 = plot_grid(neckfat, agefat, thighfat, hipfat)
