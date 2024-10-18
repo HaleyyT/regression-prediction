@@ -9,11 +9,14 @@ editor: visual
 hello this is a test
 
 ```{r}
-#Importing data
+#Loading Necessary packages
 library(tidyverse)
 library(ggplot2)
 library(ggfortify)
 library(MASS)
+library(cowplot)
+
+#Importing and overview of data
 data = read.csv("SOCR_Data_BMI_Regression.csv")
 glimpse(data)
 
@@ -24,14 +27,52 @@ colnames(data) = newnames
 data = dplyr::select(data,-1)
 summary(data)
 
-# Visulisations of some variables
-#data |> ggplot(aes(x = Underwater_density, y = Body_fat)) + geom_point()
-data |> ggplot(aes(x = Age, y = Body_fat)) + geom_point()
-data |> ggplot(aes(x = Ankle, y = Body_fat)) + geom_point()
-data |> ggplot(aes(x = Bicep, y = Body_fat)) + geom_point()
-data |> ggplot(aes(x = Chest, y = Body_fat)) + geom_point()
-data |> ggplot(aes(x = Neck, y = Body_fat)) + geom_point()
-data |> ggplot(aes(x = Hip, y = Body_fat)) + geom_point()
+
+```
+
+## Visualizations
+
+```{r}
+# Visulisations of variables used in model
+
+
+#First 4 plots (abdomen, wrist, weight, forearm)
+abfat = data |> ggplot(aes(x = Abdomen, y = Body_fat)) + geom_point(colour="yellow3") +
+  geom_smooth(method=lm , color="yellow2", se=FALSE) + ylab("Body Fat (%)") 
+
+wristfat = data |> ggplot(aes(x = Wrist, y = Body_fat)) + geom_point(colour="mediumorchid4") +
+  geom_smooth(method=lm , color="mediumorchid3", se=FALSE) + ylab("Body Fat (%)") 
+
+weightfat = data |> ggplot(aes(x = Weight, y = Body_fat)) + geom_point(colour="tomato4") +
+  geom_smooth(method=lm , color="tomato3", se=FALSE) + ylab("Body Fat (%)") 
+
+armfat = data |> ggplot(aes(x = Forearm, y = Body_fat)) + geom_point(colour="chocolate2") +
+  geom_smooth(method=lm , color="chocolate1", se=FALSE) + ylab("Body Fat (%)") 
+
+#creating a 2x2 grid for 4 plots
+p = plot_grid(abfat, wristfat, weightfat, armfat)
+
+#saving the 4 plots as a single image
+ggsave("vis1.png")
+
+# next 4 plots: neck, age, thigh, hip
+neckfat = data |> ggplot(aes(x = Neck, y = Body_fat)) + geom_point(colour="dodgerblue2") +
+  geom_smooth(method=lm , color="dodgerblue1", se=FALSE) + ylab("Body Fat (%)") 
+
+agefat = data |> ggplot(aes(x = Age, y = Body_fat)) + geom_point(colour="dimgrey") +
+  geom_smooth(method=lm , color="grey", se=FALSE) + ylab("Body Fat (%)") 
+
+thighfat = data |> ggplot(aes(x = Thigh, y = Body_fat)) + geom_point(colour="blue4") +
+  geom_smooth(method=lm , color="blue3", se=FALSE) + ylab("Body Fat (%)") 
+
+hipfat = data |> ggplot(aes(x = Hip, y = Body_fat)) + geom_point(colour="darkgoldenrod2") +
+  geom_smooth(method=lm , color="darkgoldenrod3", se=FALSE) + ylab("Body Fat (%)") 
+
+#creating a 2x2 grid for 4 plots
+p2 = plot_grid(neckfat, agefat, thighfat, hipfat)
+
+#saving the 4 plots as a single image
+ggsave("vis2.png")
 ```
 
 ## Chengxi code work space
@@ -182,39 +223,26 @@ autoplot(backward_selection_model, which = 1:2)
 ```{r}
 install.packages("leaps")
 library(leaps)
-exh_model=regsubsets(Body_fat~.,data = data,nvmax =NULL,method="exhaustive")
-exh_model
+exh=regsubsets(Body_fat~.,data = data,nvmax =NULL,method="exhaustive")
+summary(exh)
 ```
 
-# calculate BIC value and plot it (find UnderwaterDensity and Abdomen2Circumf are significant)
+# calculate BIC value and plot it (find Weight, Abdomen, Wrist and Forearm are significant)
 
 ```{r}
-bic_values <- summary(exh_model)$bic  
-bic_values
-model_sizes=1:length(bic_values)
-bic=data.frame(size=model_sizes,BIC=bic_values)
-
-ggplot(data=bic,aes(x=size,y=BIC))+
-  geom_line()+
-  geom_point()
+jpeg(file="exhaust.jpeg")
+plot(exh,scale="bic")
 ```
 
 # create model
 
 ```{r}
-lm=lm(Body_fat~Underwater_density+Abdomen,data = data)
+lm=lm(Body_fat~Weight+Abdomen+Wrist+Forearm,data = data)
 summary(lm)
 
 library(ggfortify)
-autoplot(lm,which = 1:2)+
-  ylim(-1, 1)
+autoplot(lm,which = 1:2)
   
- 
- Linearity: The residuals are mostly distributed around the line where the residual is equal to 0, but the blue line is curved. There may be a nonlinear relationship.
- 
- Independence: Observations are independent and not related to each other.
- 
- Homoskedasticity: Some of the residuals increase as the fitted values increase, indicating that there may be a violation of the homoskedasticity assumption.
- 
- Normality: According to the QQ plot, most of the points are located along the line of the normal distribution, which basically conforms to a normal distribution.
 ```
+
+## 

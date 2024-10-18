@@ -13,93 +13,132 @@ format:
 
 Body fat percentage is difficult, time consuming and costly to calculate, however, it is necessary as it is a predictor of many health issues.
 
-## Calculting body fat
-- body fat was calculated using siris equation:
-$$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
-- Density is calculated via comparison of weight in air and water
-
-
 ## Body fat as a measure of health 
 
 - Body fat indicates various health issues, such as cancers, diabetes, cardiovascular disease, and dementia.
 - The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world.
 - Therefore, we perform linear regression to find good predictors for body fat.
 
-## Body Fat Dataset
+## Calculting body fat
+- body fat was calculated using siris equation:
+$$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
+- Density is calculated via comparison of weight in air and water
 
-Data was obtained via SOCR and contains the underwater density, body fat percentage and 
-
-## Var 1 Var 2
-
-Visulations and descriptions of key variable
-
-## Var 3 Var 4
-
-Visulations and descriptions of key variable
-
-
-## Model 1 (step-wise: forwards)
-
-- steps taken to achieve model
-- model output
-
-## Model 2 (step-wise: backwards)
-
-- steps taken to achieve model
-- model output
-
-## Model 3 (exhaustive)
-
-- steps taken to achieve model
-- model output
-
+::: {.notes}
+Body fat is difficult and costly to measure and typically requires extensive scans, as a result it is often obtained via calculations from other data such as siris equation. [state equation]. Body density for use in this equation is gained via the difference of weight in air and water. Hence, it is still difficult to obtain.
+:::
 
 ## Final Model 
 
-Equation and explanation
+$$
+\text{% Body Fat} = -22.66 + 0.94 \cdot \text{Abdomen} - 0.19 \cdot \text{Weight} $$
+$$- 1.54 \cdot \text{Wrist}  + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck} + 0.07 \cdot \text{Age}$$
+::: {.notes}
+We have come up with a model to predict body fat percentage to remove the need for complicated, time consuming and costly procedures. [read model]
+:::
 
+## Dataset
+
+- obtained via SOCR 
+- 252 men
+- underwater density
+- body fat percentage
+- age
+- height
+- weight
+- circumference of multiple body parts 
+![](human.jpg){.absolute top=25 right=1 width="400" height="450"}
+::: {.notes}
+The data used for the creation of the model was obtained from SOCR and contained the data taken from 252 men. The following variables were includes [list variables with refrence to image]
+:::
+
+
+## Model 1 --> step-wise: backwards
+
+- Start with all variables
+- removed:
+  1. Knee
+  2. Chest
+  3. Height
+  4. Ankle
+  5. Bicep
+- INSERT GRAPHIC TO RIGHT
+
+::: {.notes}
+Before arriving on our final model we created various models, the first was a backwards step wise model. We started with all variables and the least significant variables were removed leaving us with xyz.
+:::
+
+## Model 2 - step-wise: forwards
+
+- Started with null model, then variables were added:
+  1. Abdomen
+  2. Weight
+  3. Wrist
+  4. Forearm
+  5. Neck
+  6. Age
+  7. Thigh
+  8. Hip 
+- INSERT MODEL GRAPHIC TO RIGHT
+
+::: {.notes}
+next we did a forwards stepwise model, where we started with the null and added the following variables
+:::
+
+## Model 3 - exhaustive
+
+![](exhaust.jpeg){fig-align="center"}
+::: {.notes}
+We also created an exhaustive model. As can be seen by the red box we arrived at the same model
+:::
+
+
+---
+
+![](vis1.png){fig-align="center"}
+::: {.notes}
+Speaker notes go here.
+:::
+---
+
+![](vis2.png){fig-align="center"}
+::: {.notes}
+Speaker notes go here.
+:::
 ## Assumptions
 
-- Linearity: No upward or downward curve pattern
-- Homoskedasticity: Residuals do not varies much over the range of fitted values
-- Normality: The points are mostly close to the reference line, indicate normality
 
 ```{r plots, echo = FALSE, out.width= '70%', out.height= '45%', fig.cap = ".", fig.show='hold', fig.align='center'} 
 knitr::include_graphics("autoplot/assumption_backward.png")
 ```
 
-## Final Model
-
-- decisions made to arrive on model
-
-
+::: {.notes}
+Speaker notes go here.
+:::
 ## Final Model - Metrics
 
-- Metrics of how the final model performs
-- explanation of what that means
-
-## Analysis
-
-- what does any of this actually mean???
-
+![](Model_metrics.png)
+::: {.notes}
+Speaker notes go here.
+:::
 ## Industry Use
 
-- how is this useful
-- how can it be implemented
-
+- collect measurements at doctors office
+- model predicts body fat percentage
+- can identify risks of various diseases 
+::: {.notes}
+Speaker notes go here.
+:::
 ## slide17
 
 - conclusion
 
-## slide18
+---
 
-- thank you
+Thank you 
 
-## slide19
+References:
+LINKSSSS
 
-- references
 
-## slide20
-
-- spare
 
