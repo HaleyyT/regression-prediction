@@ -97,6 +97,7 @@ knitr::include_graphics("autoplot/assumption_backward.png")
 ## Final Model - Metrics
 
 ![](Model_metrics.png)
+
 ## Industry Use
 
 - collect measurements at doctors office
