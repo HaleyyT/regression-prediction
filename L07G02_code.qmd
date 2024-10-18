@@ -208,6 +208,7 @@ summary(exh)
 # calculate BIC value and plot it (find Weight, Abdomen, Wrist and Forearm are significant)
 
 ```{r}
+jpeg(file="exhaust.jpeg")
 plot(exh,scale="bic")
 ```
 
@@ -221,3 +222,5 @@ library(ggfortify)
 autoplot(lm,which = 1:2)
   
 ```
+
+## 

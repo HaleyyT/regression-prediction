@@ -25,39 +25,53 @@ $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 - The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world.
 - Therefore, we perform linear regression to find good predictors for body fat.
 
-## Body Fat Dataset
-
-Data was obtained via SOCR and contains the underwater density, body fat percentage,age, height, weight and the circumference of multiple body parts for 252 men. The underwater density was excluded for use in this analysis and model formation as it is used to calculate the body fat percentage.
-![](human.jpg){.absolute bottom=10 right=10 width="370" height="325"}
-
----
-
-![](vis1.png)
-
----
-
-![](vis2.png)
-
-
-## Model 1 (step-wise: forwards)
-
-- steps taken to achieve model
-- model output
-
-## Model 2 (step-wise: backwards)
-
-- steps taken to achieve model
-- model output
-
-## Model 3 (exhaustive)
-
-- steps taken to achieve model
-- model output
-
-
 ## Final Model 
 
-Equation and explanation
+$$
+\text{% Body Fat} = -22.66 + 0.94 \cdot \text{Abdomen} - 0.19 \cdot \text{Weight} $$
+$$- 1.54 \cdot \text{Wrist}  + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck} + 0.07 \cdot \text{Age}$$
+
+
+## Dataset
+
+- obtained via SOCR 
+- 252 men
+- underwater density
+- body fat percentage
+- age
+- height
+- weight
+- circumference of multiple body parts 
+![](human.jpg){.absolute top=25 right=1 width="400" height="450"}
+
+
+## Model 1 --> step-wise: backwards
+
+- Start with all variables
+- removed:
+  1. Knee
+  2. Chest
+  3. Height
+  4. Ankle
+  5. Bicep
+- INSERT GRAPHIC TO RIGHT
+
+## Model 2 - step-wise: forwards
+
+- Started with null model, then variables were added:
+  1. Abdomen
+  2. Weight
+  3. Wrist
+  4. Forearm
+  5. Neck
+  6. Age
+  7. Thigh
+  8. Hip 
+- INSERT MODEL GRAPHIC TO RIGHT
+
+## Model 3 - exhaustive
+
+![](exhaust.jpeg){fig-align="center"}
 
 ## Assumptions
 
@@ -66,38 +80,36 @@ Equation and explanation
 knitr::include_graphics("autoplot/assumption_backward.png")
 ```
 
-## Final Model
+---
 
-- decisions made to arrive on model
+![](vis1.png){fig-align="center"}
+
+---
+
+![](vis2.png){fig-align="center"}
+
 
 
 ## Final Model - Metrics
 
-- Metrics of how the final model performs
-- explanation of what that means
-
-## Analysis
-
-- what does any of this actually mean???
+![](Model_metrics.png)
 
 ## Industry Use
 
-- how is this useful
-- how can it be implemented
+- collect measurements at doctors office
+- model predicts body fat percentage
+- can identify risks of various diseases 
 
 ## slide17
 
 - conclusion
 
-## slide18
+---
 
-- thank you
+Thank you 
 
-## slide19
+Refrences:
+LINKSSSS
 
-- references
 
-## slide20
-
-- spare
 
