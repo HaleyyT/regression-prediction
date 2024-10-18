@@ -37,7 +37,7 @@ summary(data)
 
 
 #First 4 plots (abdomen, wrist, weight, forearm)
-abfat = data |> ggplot(aes(x = Abdomen, y = Body_fat)) + geom_point(colour="yellow") +
+abfat = data |> ggplot(aes(x = Abdomen, y = Body_fat)) + geom_point(colour="gold1") +
   geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 wristfat = data |> ggplot(aes(x = Wrist, y = Body_fat)) + geom_point(colour="mediumorchid4") +
