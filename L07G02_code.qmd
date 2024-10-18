@@ -91,7 +91,7 @@ $$
 $$
 
 $$
-\text{Pct.BF} = -22.66 + 0.94 \cdot \text{Abdomen} - 0.19 \cdot \text{Weight} - 1.54 \cdot \text{Wrist} + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck} + 0.07 \cdot \text{Age} + 0.30 \cdot \text{Thigh} - 0.20 \cdot \text{Hip}
+\text{Body fat} = -22.66 + 0.94 \cdot \text{Abdomen} - 0.19 \cdot \text{Weight} - 1.54 \cdot \text{Wrist} + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck} + 0.07 \cdot \text{Age} + 0.30 \cdot \text{Thigh} - 0.20 \cdot \text{Hip}
 $$
 
 ```{r}
