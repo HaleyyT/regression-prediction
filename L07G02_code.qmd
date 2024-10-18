@@ -37,7 +37,7 @@ summary(data)
 
 
 #First 4 plots (abdomen, wrist, weight, forearm)
-abfat = data |> ggplot(aes(x = Abdomen, y = Body_fat)) + geom_point(colour="yellow3") +
+abfat = data |> ggplot(aes(x = Abdomen, y = Body_fat)) + geom_point(colour="yellow") +
   geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 wristfat = data |> ggplot(aes(x = Wrist, y = Body_fat)) + geom_point(colour="mediumorchid4") +
@@ -65,7 +65,7 @@ agefat = data |> ggplot(aes(x = Age, y = Body_fat)) + geom_point(colour="dimgrey
 thighfat = data |> ggplot(aes(x = Thigh, y = Body_fat)) + geom_point(colour="blue4") +
   geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
-hipfat = data |> ggplot(aes(x = Hip, y = Body_fat)) + geom_point(colour="darkgoldenrod2") +
+hipfat = data |> ggplot(aes(x = Hip, y = Body_fat)) + geom_point(colour="yellow3") +
   geom_smooth(method="lm" , color="black", se=FALSE) + ylab("Body Fat (%)") 
 
 #creating a 2x2 grid for 4 plots

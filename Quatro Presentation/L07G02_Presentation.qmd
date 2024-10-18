@@ -216,14 +216,12 @@ The R^2 value for the model is 0.7382, meaning that around 74% of the values of 
 ## Industry Use
 
 - collect measurements at doctors office
-- model predicts body fat percentage
+- model predicts body fat percentage for males
 - can identify risks of various diseases 
 
 
 :::{.notes}
-collect measurements at doctors office
-model predicts body fat percentage
-can identify risks of various diseases
+The circumference of the abdomen, wrist, forearm, neck, thigh and hip as well as the age and weight of a male patient can be collected by their doctor. Inputted into our model to calculate body fat percentage and identify risks of various diseases
 :::
 
 
