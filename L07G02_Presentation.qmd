@@ -11,13 +11,13 @@ format:
 
 ## Problem Statement
 
-Body fat percentage is difficult, time consuming and costly to calculate, however, it is necessary as it is a predictor of many health issues.
+- Body fat percentage is difficult, time consuming and costly to calculate, however, it is necessary as it is an indicator of many health issues.
+- We perform linear regression to find the variables that are good predictors for body fat.
 
 ## Body fat as a measure of health 
 
 - Body fat indicates various health issues, such as cancers, diabetes, cardiovascular disease, and dementia.
 - The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world.
-- Therefore, we perform linear regression to find good predictors for body fat.
 
 ## Calculting body fat
 - body fat was calculated using siris equation:
