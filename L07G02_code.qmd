@@ -121,6 +121,29 @@ ggplot(data_new, aes(x = value)) +
   labs(title = "variable distribution", x = "value", y = "times")
 ```
 
+# VIF analyse
+
+-   what is VIF: A variance inflation factor (VIF) is a measure of the amount of multicollinearity in regression analysis. Multicollinearity exists when there is a correlation between multiple independent variables in a multiple regression model. This can adversely affect the regression results. Thus, the variance inflation factor can estimate how much the variance of a regression coefficient is inflated due to multicollinearity.
+
+```{r}
+library("car")
+multi_model <- lm(Body_fat ~ ., data = data)
+print(summary(multi_model))
+
+# Calculate VIF values to check for multicollinearity
+vif_values <- vif(multi_model)
+cat("\nVIF values:\n")
+print(vif_values)
+
+if (any(vif_values > 5)) {
+  cat("\n Serious multicollinearity exists, variables with VIF greater than 5 include:\n\n")
+  print(names(vif_values[vif_values > 5]))
+} else {
+  cat("\n All VIF values are less than 5, multicollinearity is not significant.\n\n")
+}
+
+```
+
 ## Density and Abdomen are significant and have strongly influence on bodyfat. Because the P-value \< 0.05. Age is less significant.
 
 ```{r}
