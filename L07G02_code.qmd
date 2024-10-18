@@ -205,25 +205,10 @@ exh=regsubsets(Body_fat~.,data = data,nvmax =NULL,method="exhaustive")
 summary(exh)
 ```
 
-# calculate BIC value and R-squared, plot it (find Weight, Abdomen, Wrist and Forearm are significant)
+# calculate BIC value and plot it (find Weight, Abdomen, Wrist and Forearm are significant)
 
 ```{r}
-bic_values <- summary(exh)$bic  
-bic_values
-model_sizes=1:length(bic_values)
-bic=data.frame(size=model_sizes,BIC=bic_values)
-
-ggplot(data=bic,aes(x=size,y=BIC))+
-  geom_line()+
-  geom_point()
- 
- rsq_=summary(exh)$rsq
-size=1:length(rsq_)
-rsq=data.frame(size=size,Rsquared = rsq_)
-
-ggplot(data=rsq,aes(x=size,y=Rsquared))+
-  geom_line()+
-  geom_point()
+plot(exh,scale="bic")
 ```
 
 # create model
@@ -235,6 +220,4 @@ summary(lm)
 library(ggfortify)
 autoplot(lm,which = 1:2)
   
- 
-
 ```
