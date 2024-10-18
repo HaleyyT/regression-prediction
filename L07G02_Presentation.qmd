@@ -28,8 +28,11 @@ $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 
 ## Final Model 
 
+blah 
+## Final Model 
 
 
+blah
 
 ## Dataset
 
@@ -42,7 +45,17 @@ $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 - weight
 - circumference of multiple body parts 
 ![](human.jpg){.absolute top=25 right=1 width="400" height="450"}
+## Dataset
 
+- obtained via SOCR 
+- 252 men
+- underwater density
+- body fat percentage
+- age
+- height
+- weight
+- circumference of multiple body parts 
+![](human.jpg){.absolute top=25 right=1 width="400" height="450"}
 
 
 ## Model 1 --> step-wise: backwards
@@ -94,10 +107,21 @@ $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 knitr::include_graphics("autoplot/assumption_backward.png")
 ```
 
+## Assumptions
+
+
+```{r plots, echo = FALSE, out.width= '70%', out.height= '45%', fig.cap = ".", fig.show='hold', fig.align='center'} 
+knitr::include_graphics("autoplot/assumption_backward.png")
+```
+
 
 ## Final Model - Metrics
 
 ![](Model_metrics.png)
+## Final Model - Metrics
+
+![](Model_metrics.png)
+
 
 ## Industry Use
 
@@ -107,7 +131,8 @@ knitr::include_graphics("autoplot/assumption_backward.png")
 
 ## slide17
 
-- conclusion
+We chose our model as all methods reached the same conclusion. It is a good fit for predicting body fat percentage and can be used to determine if people are at risk of health issues.
+
 
 ---
 
