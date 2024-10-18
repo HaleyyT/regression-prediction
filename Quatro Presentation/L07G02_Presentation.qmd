@@ -1,0 +1,243 @@
+
+---
+title: "L07G02 Presentation"
+subtitle: "Group L07G02"
+author: "Kirsten Paschali, Samuel Davis, Ly My Hoa Tran, Sanju Chen and Chengxi Duan"
+format: 
+  revealjs:
+    auto-slide: 20000
+    embed-resources: true
+---
+
+## Problem Statement
+
+Body fat percentage is difficult, time consuming and costly to calculate, however, it is necessary as it is a predictor of many health issues.
+
+::: {.notes}
+Body fat is difficult and costly to measure and typically requires extensive scans, still it is important to predict body fat because it is an indicator of various health risks. 
+We want to use linear regression to find the variables that are good predictors for body fat.
+:::
+
+
+## Body fat as a measure of health 
+
+- Body fat indicates various health issues, such as cancers, diabetes, cardiovascular disease, and dementia.
+- The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world.
+- Therefore, we perform linear regression to find good predictors for body fat.
+
+:::{.notes}
+Body fats can suggest many health conditions such as cancers, diabetes, cardiovascular disease, and dementia.
+Body fat is associated with obesity. This is a major health concern that impacts over 700 million people around the world.
+:::
+
+## Calculting body fat
+- body fat was calculated using siris equation:
+$$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
+- Density is calculated via comparison of weight in air and water
+
+
+:::{.notes}
+Body fat can be obtained via calculations from other data such as the siris equation. [state equation]. The body density used in this equation is gained via the difference of weight in air and water. Hence, it is still difficult to obtain.
+:::
+
+## Final Model 
+
+$$\text{Body fat} = -22.66 + 0.94 \cdot \text{Abdomen} - 0.19 \cdot \text{Weight} $$
+$$- 1.54 \cdot \text{Wrist} + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck}$$
+$$+ 0.07 \cdot \text{Age} + 0.30 \cdot \text{Thigh} - 0.20 \cdot \text{Hip}$$
+
+:::{.notes}
+We have come up with a model to predict body fat percentage to remove the need for complicated, time consuming and costly procedures. The formula for the model can be seen here (point to screen) and uses the circumference of the abdomen, wrist, forearm, neck, thigh and hip as well as age and weight to calculate the percentage of body fat.
+:::
+
+## Final Model 
+
+
+$$\text{Body fat} = -22.66 + 0.94 \cdot \text{Abdomen} - 0.19 \cdot \text{Weight} $$
+$$- 1.54 \cdot \text{Wrist} + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck}$$
+
+$$+ 0.07 \cdot \text{Age} + 0.30 \cdot \text{Thigh} - 0.20 \cdot \text{Hip}$$
+
+
+:::{.notes}
+We have come up with a model to predict body fat percentage to remove the need for complicated, time consuming and costly procedures. The formula for the model can be seen here (point to screen) and uses the circumference of the abdomen, wrist, forearm, neck, thigh and hip as well as age and weight to calculate the percentage of body fat.
+:::
+
+
+## Dataset
+
+- obtained via SOCR 
+- 252 men
+- underwater density
+- body fat percentage
+- age
+- height
+- weight
+- circumference of multiple body parts 
+![](human.jpg){.absolute top=25 right=1 width="400" height="450"}
+
+
+:::{.notes}
+The data used for the creation of the model was obtained from SOCR and contained the data taken from 252 men. The following variables were includes [list variables with reference to image]. We removed the underwater density in the calculations of our models as it was used to determine body fat.
+:::
+
+
+## Dataset
+
+- obtained via SOCR 
+- 252 men
+- underwater density
+- body fat percentage
+- age
+- height
+- weight
+- circumference of multiple body parts 
+![](human.jpg){.absolute top=25 right=1 width="400" height="450"}
+
+
+:::{.notes}
+The data used for the creation of the model was obtained from SOCR and contained the data taken from 252 men. The following variables were includes [list variables with reference to image]. We removed the underwater density in the calculations of our models as it was used to determine body fat.
+:::
+
+## Model 1 --> step-wise: backwards
+
+- Start with all variables
+- removed:
+  1. Knee
+  2. Chest
+  3. Height
+  4. Ankle
+  5. Bicep
+
+:::{.notes}
+Before arriving on our final model we created various models, the first was a backwards step wise model. We started with all variables and the least significant variables were removed (which are knee, chest, height, ankle and bicep, leaving us with the variables Age, Weight, Neck, Abdomen, Hip, Thigh, Forearm and Wrist.
+:::
+
+## Model 2 - step-wise: forwards
+
+- Started with null model, then variables were added:
+  1. Abdomen
+  2. Weight
+  3. Wrist
+  4. Forearm
+  5. Neck
+  6. Age
+  7. Thigh
+  8. Hip 
+
+
+:::{.notes}
+next we did a forwards stepwise model, where we started with the null and added the following variables…
+We have ended up with the same variables for both forwards and backwards model. 
+:::
+
+## Model 3 - exhaustive
+
+![](exhaust.jpeg){fig-align="center"}
+
+:::{.notes}
+We also created an exhaustive model. As can be seen by the red box we arrived at the same model
+:::
+
+---
+
+![](vis1.png){.absolute top=1 left=1}
+![](human.jpg){.absolute bottom=1 right=1 width="200" height="250"}
+
+
+:::{.notes}
+The relationship between body fat and Abs, wrist, waist and forearms can be seen. The relationship between abs and waist is strong, whereas wrist and forearm have weaker correlations
+:::
+
+
+---
+
+![](vis2.png){.absolute top=1 left=1}
+![](human.jpg){.absolute bottom=1 right=1 width="200" height="250"}
+
+
+:::{.notes}
+The relationship between body fat and neck, age, thigh and hip can be seen. The relationship between thigh and hip is stronger than neck. Correlation between age is quite weak.
+:::
+
+## Assumptions
+
+![](assumption_backward.png){fig-align="center"}
+
+
+:::{.notes}
+- Linearity: No upward or downward curve pattern
+	(potentially a change: We see that the blue line mostly hovers around the residuals = 0 horizontal line, however, we notice that the blue line diverges from the horizontal line for larger fitted values. Hence, there is a potential for the model to not be linear, however, for this model, we will assume that this is linear. 
+- Homoskedasticity: Residuals do not varies much over the range of fitted values
+- Normality: The points are mostly close to the reference line, indicate normality
+- Independence: from data
+:::
+
+
+## Assumptions
+
+![](assumption_backward.png){fig-align="center"}
+
+:::{.notes}
+- Linearity: No upward or downward curve pattern
+	(potentially a change: We see that the blue line mostly hovers around the residuals = 0 horizontal line, however, we notice that the blue line diverges from the horizontal line for larger fitted values. Hence, there is a potential for the model to not be linear, however, for this model, we will assume that this is linear. 
+- Homoskedasticity: Residuals do not varies much over the range of fitted values
+- Normality: The points are mostly close to the reference line, indicate normality
+- Independence: from data
+:::
+
+
+## Final Model - Metrics
+
+![](Model_metrics.png)
+
+
+:::{.notes}
+The R^2 value for the model is 0.7382, meaning that around 74% of the values of percentage body fat is explained by the given variables. The p-value is also much smaller than the traditional value of alpha as 0.05, meaning that all the variables are significant for this model, and hence should be implemented in the final model.
+:::
+
+
+## Final Model - Metrics
+
+![](Model_metrics.png)
+
+
+
+:::{.notes}
+The R^2 value for the model is 0.7382, meaning that around 74% of the values of percentage body fat is explained by the given variables. The p-value is also much smaller than the traditional value of alpha as 0.05, meaning that all the variables are significant for this model, and hence should be implemented in the final model.
+:::
+
+
+
+## Industry Use
+
+- collect measurements at doctors office
+- model predicts body fat percentage
+- can identify risks of various diseases 
+
+
+:::{.notes}
+collect measurements at doctors office
+model predicts body fat percentage
+can identify risks of various diseases
+:::
+
+
+## Summary
+
+We chose our model as all methods reached the same conclusion. It is a good fit for predicting body fat percentage and can be used to determine if people are at risk of health issues.
+
+
+:::{.notes}
+We chose our model as all methods reached the same conclusion. It is a good fit for predicting body fat percentage and can be used to determine if people are at risk of health issues.
+:::
+
+---
+
+Thank you 
+
+References:
+LINKSSSS
+
+
+
