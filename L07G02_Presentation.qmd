@@ -80,11 +80,14 @@ $$- 1.54 \cdot \text{Wrist}  + 0.52 \cdot \text{Forearm} - 0.47 \cdot \text{Neck
 
 ---
 
-![](vis1.png)
+![](vis1.png){.absolute top=1 left=1}
+![](human.jpg){.absolute bottom=1 right=1 width="200" height="250"}
 
 ---
 
 ![](vis2.png)
+![](human.jpg){.absolute bottom=1 right=1 width="200" height="250"}
+
 
 ## Assumptions
 
