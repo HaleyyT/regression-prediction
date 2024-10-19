@@ -127,6 +127,7 @@ ggplot(data_new, aes(x = value)) +
 
 ```{r}
 library("car")
+library(dplyr)
 multi_model <- lm(Body_fat ~ ., data = data)
 print(summary(multi_model))
 
@@ -141,6 +142,39 @@ if (any(vif_values > 5)) {
 } else {
   cat("\n All VIF values are less than 5, multicollinearity is not significant.\n\n")
 }
+
+```
+
+```{r}
+build_model <- function(data) {
+  model <- lm(Body_fat ~ ., data = data)
+  print(summary(model))
+  
+  vif_values <- vif(model)
+  cat("\nVIF values:\n")
+  print(vif_values)
+  
+  if (any(vif_values > 5)) {
+    cat("\nSerious multicollinearity exists, variables with VIF greater than 5 include:\n\n")
+    print(names(vif_values[vif_values > 5]))
+  } else {
+    cat("\nAll VIF values are less than 5, multicollinearity is not significant.\n\n")
+  }
+}
+
+data <- data |>
+  dplyr::select(Body_fat, Abdomen, Weight, Wrist, Forearm, Neck, Age, Thigh, Hip)
+
+build_model(data)
+
+selected_data1 <- data |> dplyr::select(Body_fat, Abdomen, Weight, Wrist, Forearm, Neck, Age, Thigh, Hip)
+build_model(selected_data1)
+
+selected_data2 <- data |> dplyr::select(Body_fat, Abdomen, Weight, Wrist, Forearm, Neck, Age, Thigh)
+build_model(selected_data2)
+
+selected_data3 <- data |> dplyr::select(Body_fat, Abdomen, Wrist, Forearm, Neck, Age, Thigh)
+build_model(selected_data3)
 
 ```
 
