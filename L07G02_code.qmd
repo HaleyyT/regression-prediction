@@ -178,6 +178,14 @@ build_model(selected_data3)
 
 ```
 
+## New Model
+
+```{r}
+VIF_model = update(step_forward, .~. - Weight )
+VIF_model2 = update(VIF_model, .~. - Hip )
+summary(VIF_model2)
+```
+
 ## Density and Abdomen are significant and have strongly influence on bodyfat. Because the P-value \< 0.05. Age is less significant.
 
 ```{r}
