@@ -23,9 +23,8 @@ We want to use linear regression to find the variables that are good predictors 
 
 ## Body fat as a measure of health 
 
-- Body fat indicates various health issues, such as cancers, diabetes, cardiovascular disease, and dementia.
-- The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world.
-
+- Body fat indicates various health issues, such as cancers, diabetes, cardiovascular disease, and dementia, Liao et al(2018).
+- The fat percentage in different body parts also associates with obesity, a major health concern that affects over 700 million people in the world (Thomas et al., 2013).
 
 ::: notes
 Body fats can suggest many health conditions such as cancers, diabetes, cardiovascular disease, and dementia.
@@ -233,6 +232,11 @@ Thank you
 References:
 SOCR Data BMI Regression - SOCR (2023) Umich.edu. Available at: https://wiki.socr.umich.edu/index.php/SOCR_Data_BMI_Regression.
 
+Liao, P., Lin, Tzu., Ting, Ming., Peng, Tsung., Chiou, Wen., Chen, Li., Hsu, Kuang., .(2018). Chest width, waist circumference, and thigh circumference are predictors of dementia. International Journal of Geriatric Psychiatry, 33(10), 1019-1027. https://doi.org/10.1002/gps.4887
+
+E.L. Thomas, J.A. Fitzpatrick, S.J. Malik, S.D. Taylor-Robinson, J.D. Bell,.(2013). Whole body fat: Content and distribution, Progress in Nuclear Magnetic Resonance Spectroscopy, (73), 56-80, https://doi.org/10.1016/j.pnmrs.2013.04.001. 
+
+Thomas EL, Frost G, Taylor-Robinson SD, Bell JD. Excess body fat in obese and normal-weight subjects. Nutrition Research Reviews. 2012;25(1):150-161. doi:10.1017/S0954422412000054   
 
 
 
