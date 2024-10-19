@@ -193,8 +193,16 @@ The relationship between body fat and neck, age, thigh and hip can be seen. The 
 
 ## Final Model - Metrics
 
+:::: {.columns}
+::: {.column width="50%"}
 ![](Model_metrics.png)
+:::
 
+::: {.column width="50%"}
+![Model Metrics](Model_metrics.png)
+:::
+
+::::
 
 :::{.notes}
 The R^2 value for the model is 0.7382, meaning that around 74% of the values of percentage body fat is explained by the given variables. The p-value is also much smaller than the traditional value of alpha as 0.05, meaning that all the variables are significant for this model, and hence should be implemented in the final model.
