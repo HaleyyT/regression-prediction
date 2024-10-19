@@ -280,6 +280,7 @@ summary(stepwise)
 
 ```{r}
 summary(updated_stepwise)
+autoplot(updated_stepwise, which = 1:2)
 ```
 
 Assumption Checking:

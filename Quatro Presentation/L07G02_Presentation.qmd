@@ -152,7 +152,7 @@ The relationship between body fat and neck, age, thigh and hip can be seen. The 
 
 ## Assumptions
 
-![](assumption_backward.png){fig-align="center"}
+![](stepwise_model.png){fig-align="center"}
 
 
 :::{.notes}
@@ -166,7 +166,7 @@ The relationship between body fat and neck, age, thigh and hip can be seen. The 
 
 ## Assumptions
 
-![](assumption_backward.png){fig-align="center"}
+![](stepwise_model.png){fig-align="center"}
 
 :::{.notes}
 - Linearity: No upward or downward curve pattern
