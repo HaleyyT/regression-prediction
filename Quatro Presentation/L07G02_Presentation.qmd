@@ -110,20 +110,21 @@ The data used for the creation of the model was obtained from SOCR and contained
 We created both the forwards and backwards stepwise modes, which start with the full and null model respectively, they reached the same conclusion. 
 :::
 
-## Model 2 - Removing Hip
-
-blah blah blah
-
-## Model 3 - VIF
-
-![](VIF_model.png)
-
-## Model Comparison - exhaustive
+## Model 3 - Exhaustive
 
 ![](exhaust.jpeg){fig-align="center"}
 
 :::{.notes}
-We also created an exhaustive model. As can be seen by the red box we arrived at the same model
+We also created an exhaustive model. Which plots the best model for various BIC scores. The model outlined in red is identical to both our stepwise models.
+:::
+
+## Model 4 - VIF
+
+![](VIF_model.png)
+
+
+:::{.notes}
+(sentence about VIF). Calculated the VIF scores of variables used in the model and then removed the highest (weight), then removed hip. After this all variables had VIF scores under 5.
 :::
 
 ---
@@ -176,16 +177,8 @@ The relationship between body fat and neck, age, thigh and hip can be seen. The 
 
 ## Final Model - Metrics
 
-:::: {.columns}
-::: {.column width="50%"}
-![](Model_metrics.png)
-:::
+![](final_model_output.png)
 
-::: {.column width="50%"}
-![Model Metrics](Model_metrics.png)
-:::
-
-::::
 
 :::{.notes}
 The R^2 value for the model is 0.7382, meaning that around 74% of the values of percentage body fat is explained by the given variables. The p-value is also much smaller than the traditional value of alpha as 0.05, meaning that all the variables are significant for this model, and hence should be implemented in the final model.
@@ -194,13 +187,13 @@ The R^2 value for the model is 0.7382, meaning that around 74% of the values of 
 
 ## Final Model - Metrics
 
-![](Model_metrics.png)
-
+![](final_model_output.png)
 
 
 :::{.notes}
 The R^2 value for the model is 0.7382, meaning that around 74% of the values of percentage body fat is explained by the given variables. The p-value is also much smaller than the traditional value of alpha as 0.05, meaning that all the variables are significant for this model, and hence should be implemented in the final model.
 :::
+
 
 
 
@@ -222,7 +215,7 @@ We chose our model as all methods reached the same conclusion. It is a good fit 
 
 
 :::{.notes}
-We chose our model as all methods reached the same conclusion. It is a good fit for predicting body fat percentage and can be used to determine if people are at risk of health issues.
+We chose our model as it is the simplest model possible while still ensuring accuracy and removes variables with high multicolinearity. It is a good fit for predicting body fat percentage of males and can be used to determine if people are at risk of health issues.
 :::
 
 ---
