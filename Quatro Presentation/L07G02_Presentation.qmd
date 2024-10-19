@@ -103,37 +103,14 @@ The data used for the creation of the model was obtained from SOCR and contained
 The data used for the creation of the model was obtained from SOCR and contained the data taken from 252 men. The following variables were includes [list variables with reference to image]. We removed the underwater density in the calculations of our models as it was used to determine body fat.
 :::
 
-## Model 1 --> step-wise: backwards
+## Model 1 & 2 --> step-wise
 
-- Start with all variables
-- removed:
-  1. Knee
-  2. Chest
-  3. Height
-  4. Ankle
-  5. Bicep
+![](model.png)
 
 :::{.notes}
-Before arriving on our final model we created various models, the first was a backwards step wise model. We started with all variables and the least significant variables were removed (which are knee, chest, height, ankle and bicep, leaving us with the variables Age, Weight, Neck, Abdomen, Hip, Thigh, Forearm and Wrist.
+We created both the forwards and backwards stepwise modes, which start with the full and null model respectively, they reached the same conclusion. 
 :::
 
-## Model 2 - step-wise: forwards
-
-- Started with null model, then variables were added:
-  1. Abdomen
-  2. Weight
-  3. Wrist
-  4. Forearm
-  5. Neck
-  6. Age
-  7. Thigh
-  8. Hip 
-
-
-:::{.notes}
-next we did a forwards stepwise model, where we started with the null and added the following variables…
-We have ended up with the same variables for both forwards and backwards model. 
-:::
 
 ## Model 3 - exhaustive
 
