@@ -162,9 +162,9 @@ build_model <- function(data) {
   }
 }
 
-data <- data |>
+data2 <- data |>
   dplyr::select(Body_fat, Abdomen, Weight, Wrist, Forearm, Neck, Age, Thigh, Hip)
-build_model(data)
+build_model(data2)
 
 selected_data1 <- data |> 
   dplyr::select(Body_fat, Abdomen, Wrist, Forearm, Neck, Age, Thigh, Hip)
