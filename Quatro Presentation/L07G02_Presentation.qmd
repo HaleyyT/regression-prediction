@@ -116,7 +116,7 @@ We created both the forwards and backwards stepwise modes, which start with the 
 ![](exhaust.jpeg){fig-align="center"}
 
 :::{.notes}
-We also created an exhaustive model. Which plots the best model for various BIC scores. The model outlined in red is identical to both our stepwise models.
+We also created an exhaustive model. Which plots the best model for various BIC values. The model outlined in red is identical to both our stepwise models.
 :::
 
 ## Model 4 - VIF
