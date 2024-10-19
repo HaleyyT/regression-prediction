@@ -216,7 +216,7 @@ We chose our model as it is the simplest model possible while still ensuring acc
 
 
 :::{.notes}
-We chose our model as it is the simplest model possible while still ensuring accuracy and removes variables with high multicolinearity. It is a good fit for predicting body fat percentage of males and can be used to determine if people are at risk of health issues.
+To summary, We chose our model as it is the simplest model possible while still ensuring accuracy and removes variables with high multicolinearity. It is a good fit for predicting body fat percentage of males and can be used to determine if people are at risk of health issues. Thank you all for your attention, we are looking forward to your questions.
 :::
 
 ## References
