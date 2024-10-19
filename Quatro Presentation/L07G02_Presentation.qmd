@@ -205,24 +205,21 @@ The R^2 value for the model is 0.7382, meaning that around 74% of the values of 
 
 
 :::{.notes}
-The circumference of the abdomen, wrist, forearm, neck, thigh and hip as well as the age and weight of a male patient can be collected by their doctor. Inputted into our model to calculate body fat percentage and identify risks of various diseases
+The circumference of the abdomen, wrist, forearm, neck, thigh as well as the age of a male patient can be collected by their doctor. Inputted into our model to calculate body fat percentage and identify risks of various diseases
 :::
 
 
 ## Summary
 
-We chose our model as all methods reached the same conclusion. It is a good fit for predicting body fat percentage and can be used to determine if people are at risk of health issues.
+We chose our model as it is the simplest model possible while still ensuring accuracy and removes variables with high multicolinearity. It is a good fit for predicting body fat percentage of males and can be used to determine if people are at risk of health issues.
 
 
 :::{.notes}
 We chose our model as it is the simplest model possible while still ensuring accuracy and removes variables with high multicolinearity. It is a good fit for predicting body fat percentage of males and can be used to determine if people are at risk of health issues.
 :::
 
----
+##Refrences
 
-Thank you 
-
-References:
 SOCR Data BMI Regression - SOCR (2023) Umich.edu. Available at: https://wiki.socr.umich.edu/index.php/SOCR_Data_BMI_Regression.
 
 Liao, P., Lin, Tzu., Ting, Ming., Peng, Tsung., Chiou, Wen., Chen, Li., Hsu, Kuang., .(2018). Chest width, waist circumference, and thigh circumference are predictors of dementia. International Journal of Geriatric Psychiatry, 33(10), 1019-1027. https://doi.org/10.1002/gps.4887
