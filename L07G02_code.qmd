@@ -264,9 +264,26 @@ We have used backwards selection above to remove any variables that are not sign
 From the output, we can see that the variables that are used in the final model after the process of backward selection are UnderwaterDensity, Age and ChestCircumf (chest circumference).
 
 ```{r}
-backward_selection_model <- lm(formula = Body_fat ~  Age + Chest, data = data)
-autoplot(backward_selection_model, which = 1:2)
+stepwise <- lm(formula = Body_fat ~ Age + Weight + Neck + Abdomen + Hip + 
+    Thigh + Forearm + Wrist, data = data)
+updated_stepwise <- lm(formula = Body_fat ~ Abdomen + Wrist + Forearm + Neck + Age + 
+    Thigh, data = data)
 ```
+
+
+```{r}
+summary(stepwise)
+```
+
+
+```{r}
+summary(updated_stepwise)
+```
+
+
+Assumption Checking:
+
+
 
 1.  Linearity
 
@@ -283,6 +300,13 @@ autoplot(backward_selection_model, which = 1:2)
 4.  Normality
 
 -   Looking at the normal QQ plot, the majority of the data points lie on the diagonal line, however, there are only a couple of points in the extreme values that deviate from this diagonal line. Hence, the normality assummption for the residuals is reasonably well satisfied (Tarr, 2024). Additionally, the large sample size allows the Central Limit Theorem to kick in to give us approximately valid inferences (Tarr, 2024)
+
+
+
+```{r}
+
+```
+
 
 # Shanju's code for exhaustive searches
 
