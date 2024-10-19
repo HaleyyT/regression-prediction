@@ -2,7 +2,7 @@
 ---
 title: "L07G02 Presentation"
 subtitle: "Group L07G02"
-author: "Kirsten Paschali, Samuel Davis, Ly My Hoa Tran, Sanju Chen and Chengxi Duan"
+author: "Kirsten Paschali, Samuel Davis, Ly My Hoa Tran, Shanju Chen and Chengxi Duan"
 format: 
   revealjs:
     auto-slide: 20000
