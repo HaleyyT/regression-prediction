@@ -111,8 +111,15 @@ The data used for the creation of the model was obtained from SOCR and contained
 We created both the forwards and backwards stepwise modes, which start with the full and null model respectively, they reached the same conclusion. 
 :::
 
+## Model 2 - Removing Hip
 
-## Model 3 - exhaustive
+blah blah blah
+
+## Model 3 - VIF
+
+![](VIF_model.png)
+
+## Model Comparison - exhaustive
 
 ![](exhaust.jpeg){fig-align="center"}
 
