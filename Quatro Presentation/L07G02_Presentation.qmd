@@ -58,7 +58,8 @@ We have come up with a model to predict body fat percentage to remove the need f
 ## Final Model 
 
 $$\text{Body Fat} = -9.13 + 0.76 \times \text{Abdomen} - 2.26 \times \text{Wrist}$$
-$$+ 0.50 \times \text{Forearm} - 0.62 \times \text{Neck} + 0.11 \times \text{Age} + 0.06 \times \text{Thigh}$$
+$$+ 0.50 \times \text{Forearm} - 0.62 \times \text{Neck} + 0.11 \times \text{Age}$$
+$$+ 0.06 \times \text{Thigh}$$
 
 
 
