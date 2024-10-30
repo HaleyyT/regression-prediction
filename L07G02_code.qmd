@@ -191,6 +191,84 @@ VIF_model2 = update(VIF_model, .~. - Hip )
 summary(VIF_model2)
 ```
 
+```{r}
+library(caret)
+library(car)
+
+set.seed(123)
+
+trainIndex <- createDataPartition(data$Body_fat, p = 0.8, list = FALSE)
+trainData <- data[trainIndex, ]
+testData <- data[-trainIndex, ]
+
+# Build linear regression model
+model <- lm(Body_fat ~ Abdomen + Wrist + Forearm + Neck + Age + Thigh, data = trainData)
+
+summary(model)
+
+# Check VIF
+vif(model)
+
+# Make prediction
+predictions <- predict(model, newdata = testData)
+
+# Calculate out-of-sample performance metrics
+MAE <- mean(abs(predictions - testData$Body_fat))
+RMSE <- sqrt(mean((predictions - testData$Body_fat)^2))
+R2 <- 1 - sum((testData$Body_fat - predictions)^2) / sum((testData$Body_fat - mean(testData$Body_fat))^2)
+
+cat("Out-of-sample Performance Metrics:\n")
+cat("MAE:", MAE, "\n")
+cat("RMSE:", RMSE, "\n")
+cat("R-squared:", R2, "\n")
+
+residuals <- testData$Body_fat - predictions
+plot(predictions, residuals, main = "Residuals Plot", xlab = "Predicted Values", ylab = "Residuals")
+abline(h = 0, col = "red")
+
+
+```
+
+# Out-of-sample performance
+
+```{r}
+library(caret)
+library(car)
+my_data <- dplyr::select(data, Body_fat, Abdomen, Wrist, Forearm, Neck, Age, Thigh)
+
+# Set seed for reproducibility
+set.seed(123)
+
+custom_summary <- function(my_data, lev = NULL, model = NULL) {
+  predictions <- my_data$pred
+  actuals <- my_data$obs
+  MAE <- mean(abs(predictions - actuals))
+  RMSE <- sqrt(mean((predictions - actuals)^2))
+  R2 <- cor(predictions, actuals)^2
+  out <- c(MAE = MAE, RMSE = RMSE, R2 = R2)
+  out
+}
+
+# 5-fold
+train_control <- trainControl(method = "cv", 
+                              number = 5, 
+                              summaryFunction = custom_summary,
+                              verboseIter = FALSE)
+
+# Train the linear regression model with cross-validation
+cross_model <- train(Body_fat ~ Abdomen + Wrist + Forearm + Neck + Age + Thigh, 
+               data = my_data, 
+               method = "glm",
+               trControl = train_control)
+
+print(cross_model)
+
+cat("Cross-Validated Performance Metrics:\n")
+cat("MAE:", mean(cross_model$resample$MAE), "\n")
+cat("RMSE:", mean(cross_model$resample$RMSE), "\n")
+cat("R-squared:", mean(cross_model$resample$R2), "\n")
+```
+
 ## Density and Abdomen are significant and have strongly influence on bodyfat. Because the P-value \< 0.05. Age is less significant.
 
 ```{r}
