@@ -39,7 +39,7 @@ fontsize: 11pt
 skip_final_break: true
 
 # Optional: Bibliography 
-#bibliography: pinp
+bibliography: pinp
 
 # Produce a pinp document
 output: pinp::pinp
