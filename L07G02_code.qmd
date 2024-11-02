@@ -137,6 +137,11 @@ p2 = plot_grid(thighfat, hipfat, abfat, weightfat)
 ggsave("vis2.png")
 ```
 
+```{r}
+data1 |> ggplot(aes(x = Body_fat)) + geom_density(colour="lightgoldenrod1", fill="lightgoldenrod1", alpha = 0.7) +xlab("Body Fat (%)") + ggtitle("Distribution of Body Fat Percentage of Males") + theme_classic()
+ggsave("bodyfat.png")
+```
+
 \##
 
 ```{r}

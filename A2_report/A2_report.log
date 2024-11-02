@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2024.11.2)  2 NOV 2024 22:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2024.11.2)  3 NOV 2024 01:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1634,23 +1634,31 @@ Package hyperref Warning: The anchor of a bookmark and its parent's must not
 (hyperref)                be the same. Added a new anchor on input line 83.
 
 LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
-(Font)              scaled to size 7.68005pt on input line 93.
+(Font)              scaled to size 7.68005pt on input line 92.
 LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
-(Font)              scaled to size 5.76004pt on input line 93.
+(Font)              scaled to size 5.76004pt on input line 92.
+<bodyfat.png, id=63, 496.0131pt x 306.1839pt>
+File: bodyfat.png Graphic file (type png)
+<use bodyfat.png>
+Package pdftex.def Info: bodyfat.png  used on input line 101.
+(pdftex.def)             Requested size: 146.8978pt x 54.19968pt.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 6.18097pt on input line 101.
 
+LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
 (hyperref)                be the same. Added a new anchor on input line 105.
 
-<Exhaustive.png, id=50, 542.025pt x 213.04594pt>
+
+
+<Exhaustive.png, id=66, 542.025pt x 213.04594pt>
 File: Exhaustive.png Graphic file (type png)
 <use Exhaustive.png>
 Package pdftex.def Info: Exhaustive.png  used on input line 115.
 (pdftex.def)             Requested size: 195.85666pt x 108.40817pt.
-LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 6.18097pt on input line 115.
-<Models.png, id=53, 583.42969pt x 506.6428pt>
+<Models.png, id=69, 583.42969pt x 506.6428pt>
 File: Models.png Graphic file (type png)
 <use Models.png>
 Package pdftex.def Info: Models.png  used on input line 127.
@@ -1658,7 +1666,7 @@ Package pdftex.def Info: Models.png  used on input line 127.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<Assumptions.png, id=54, 429.85594pt x 282.30469pt>
+<Assumptions.png, id=70, 429.85594pt x 282.30469pt>
 File: Assumptions.png Graphic file (type png)
 <use Assumptions.png>
 Package pdftex.def Info: Assumptions.png  used on input line 131.
@@ -1669,7 +1677,7 @@ Overfull \hbox (6.75526pt too wide) in paragraph at lines 131--131
  []
 
 
-Underfull \hbox (badness 2229) in paragraph at lines 133--148
+Underfull \hbox (badness 2229) in paragraph at lines 133--147
 [] []\T1/phv/b/sl/10 (+20) As-sump-tions.[] \T1/mdbch/m/n/10.95 (+20) The as-su
 mp-tions for the both-ways
  []
@@ -1682,20 +1690,25 @@ AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 {C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/ly1/texnansi.enc}
- <./Exhaustive.png> <./Assumptions.png>]
+ <./bodyfat.png> <./Exhaustive.png> <./Assumptions.png>]
+
+Package hyperref Warning: The anchor of a bookmark and its parent's must not
+(hyperref)                be the same. Added a new anchor on input line 150.
+
+
 
 LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
-(Font)              scaled to size 11.52008pt on input line 210.
+(Font)              scaled to size 11.52008pt on input line 214.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 10.59595pt on input line 210.
+(Font)              scaled to size 10.59595pt on input line 214.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 10.59595pt on input line 210.
+(Font)              scaled to size 10.59595pt on input line 214.
 File: Exhaustive.png Graphic file (type png)
 <use Exhaustive.png>
-Package pdftex.def Info: Exhaustive.png  used on input line 212.
-(pdftex.def)             Requested size: 293.80566pt x 108.40817pt.
+Package pdftex.def Info: Exhaustive.png  used on input line 219.
+(pdftex.def)             Requested size: 244.82703pt x 108.40817pt.
 
-Overfull \hbox (55.73071pt too wide) in paragraph at lines 212--212
+Overfull \hbox (6.75208pt too wide) in paragraph at lines 219--219
 [][] 
  []
 
@@ -1704,33 +1717,28 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 File: Models.png Graphic file (type png)
 <use Models.png>
-Package pdftex.def Info: Models.png  used on input line 214.
-(pdftex.def)             Requested size: 293.79729pt x 180.67505pt.
+Package pdftex.def Info: Models.png  used on input line 221.
+(pdftex.def)             Requested size: 244.82513pt x 180.67505pt.
 
-Overfull \hbox (55.72234pt too wide) in paragraph at lines 214--214
+Overfull \hbox (6.75018pt too wide) in paragraph at lines 221--221
 [][] 
  []
-
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-File: Assumptions.png Graphic file (type png)
-<use Assumptions.png>
-Package pdftex.def Info: Assumptions.png  used on input line 216.
-(pdftex.def)             Requested size: 293.8002pt x 90.33934pt.
-
-Overfull \hbox (55.72525pt too wide) in paragraph at lines 216--216
-[][] 
- []
-
-LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
-(Font)              scaled to size 9.60007pt on input line 219.
-(A2_report.bbl
-Underfull \vbox (badness 2401) has occurred while \output is active []
 
 
 
 [2 <./Models.png>]
+File: Assumptions.png Graphic file (type png)
+<use Assumptions.png>
+Package pdftex.def Info: Assumptions.png  used on input line 223.
+(pdftex.def)             Requested size: 244.83022pt x 90.33934pt.
+
+Overfull \hbox (6.75526pt too wide) in paragraph at lines 223--223
+[][] 
+ []
+
+LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
+(Font)              scaled to size 9.60007pt on input line 227.
+(A2_report.bbl
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 7.06396pt on input line 1.
 LaTeX Font Info:    Font shape `OT1/mdbch/m/n' will be
@@ -1747,22 +1755,10 @@ LaTeX Font Info:    Font shape `MDA/mdbch/m/n' will be
 (Font)              scaled to size 4.80003pt on input line 18.
 LaTeX Font Info:    Font shape `MDB/mdbch/m/n' will be
 (Font)              scaled to size 4.80003pt on input line 18.
+
+
 )
 
-
-
-- LAST -
-Extra skip:725.45341pt
-Left:725.45341pt/0.0pt
-Right:0.0pt/0.0pt
-Split: 362.7267pt
-Output:362.7267pt
-Pageshrink: 0.0pt
-Pagestretch: 0.0pt
-@colht:725.45341pt
-FLUSHEND [output]: 362.7267pt
-FLUSHEND [leftcolumn badness]: 1000000
-FUSHEND [rightcolumn badness]: 0
 [3] 
 enddocument/afterlastpage: lastpage setting LastPage.
 (A2_report.aux)
@@ -1771,28 +1767,29 @@ LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-10-09>
  ***********
 Package rerunfilecheck Info: File `A2_report.out' has not changed.
-(rerunfilecheck)             Checksum: 9C2395A33768FD38A8D5863194FB8524;1053.
+(rerunfilecheck)             Checksum: 6DEFB536FFA3E6BBD709EA47C22DE8D5;1532.
  ) 
 Here is how much of TeX's memory you used:
- 31989 strings out of 473897
- 587459 string characters out of 5726462
- 1007596 words of memory out of 5000000
- 53916 multiletter control sequences out of 15000+600000
- 638530 words of font info for 302 fonts, out of 8000000 for 9000
+ 32036 strings out of 473897
+ 588098 string characters out of 5726462
+ 1008739 words of memory out of 5000000
+ 53937 multiletter control sequences out of 15000+600000
+ 640091 words of font info for 317 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 117i,11n,121p,1008b,619s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,11n,121p,1008b,747s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/charter/bc
-hr8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
-ssbx10.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/mathdesign
-/mdbch/md-chr7t.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/m
-athdesign/mdbch/md-chr7y.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/font
-s/type1/mathdesign/mdbch/md-chr8t.pfb><C:/Users/kirst/AppData/Local/Programs/Mi
-KTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/kirst/AppData/Local/Programs
-/MiKTeX/fonts/type1/urw/helvetic/uhvbo8a.pfb><C:/Users/kirst/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on A2_report.pdf (3 pages, 268898 bytes).
+hr8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/cha
+rter/bchri8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/lm/lmssbx10.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/ma
+thdesign/mdbch/md-chr7t.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts
+/type1/mathdesign/mdbch/md-chr7y.pfb><C:/Users/kirst/AppData/Local/Programs/MiK
+TeX/fonts/type1/mathdesign/mdbch/md-chr8t.pfb><C:/Users/kirst/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/kirst/AppData/Local/
+Programs/MiKTeX/fonts/type1/urw/helvetic/uhvbo8a.pfb><C:/Users/kirst/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb>
+Output written on A2_report.pdf (3 pages, 339680 bytes).
 PDF statistics:
- 140 PDF objects out of 1000 (max. 8388607)
- 15 named destinations out of 1000 (max. 500000)
- 72812 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 163 PDF objects out of 1000 (max. 8388607)
+ 20 named destinations out of 1000 (max. 500000)
+ 76945 words of extra memory for PDF output out of 89155 (max. 10000000)
 
