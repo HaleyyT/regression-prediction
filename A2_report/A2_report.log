@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2024.11.2)  2 NOV 2024 18:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2024.11.2)  2 NOV 2024 19:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1643,91 +1643,54 @@ LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
 (hyperref)                be the same. Added a new anchor on input line 115.
 
-<Exhaustive.png, id=30, 722.7pt x 542.025pt>
+<Exhaustive.png, id=33, 722.7pt x 542.025pt>
 File: Exhaustive.png Graphic file (type png)
 <use Exhaustive.png>
 Package pdftex.def Info: Exhaustive.png  used on input line 125.
-(pdftex.def)             Requested size: 722.69823pt x 542.02367pt.
+(pdftex.def)             Requested size: 195.85942pt x 216.80615pt.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 6.18097pt on input line 125.
+<Models.png, id=35, 583.42969pt x 506.6428pt>
+File: Models.png Graphic file (type png)
+<use Models.png>
+Package pdftex.def Info: Models.png  used on input line 140.
+(pdftex.def)             Requested size: 195.85298pt x 180.67505pt.
+<Assumptions.png, id=36, 722.7pt x 542.025pt>
+File: Assumptions.png Graphic file (type png)
+<use Assumptions.png>
+Package pdftex.def Info: Assumptions.png  used on input line 144.
+(pdftex.def)             Requested size: 244.82152pt x 108.40308pt.
 
-Overfull \hbox (496.62328pt too wide) in paragraph at lines 125--126
-[][]
+Overfull \hbox (6.74657pt too wide) in paragraph at lines 144--144
+ [] 
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-
-LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 6.18097pt on input line 126.
 [1{C:/Users/kirst/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/ki
 rst/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/Users/kirst/
 AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 {C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/ly1/texnansi.enc}
-]
-<Models.png, id=46, 583.42969pt x 506.6428pt>
-File: Models.png Graphic file (type png)
-<use Models.png>
-Package pdftex.def Info: Models.png  used on input line 139.
-(pdftex.def)             Requested size: 583.42825pt x 506.64157pt.
-
-Underfull \hbox (badness 4582) in paragraph at lines 137--140
-[]\T1/mdbch/m/n/10.95 (+20) Table 1: A com-par-i-son of the back-wards,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 137--140
-\T1/mdbch/m/n/10.95 (+20) for-wards and both-way step-wise lin-ear mod-
- []
-
-
-Overfull \hbox (345.3533pt too wide) in paragraph at lines 137--140
-[]
- []
-
-
-Underfull \vbox (badness 1132) has occurred while \output is active []
-
-
-
-<Assumptions.png, id=47, 722.7pt x 542.025pt>
-File: Assumptions.png Graphic file (type png)
-<use Assumptions.png>
-Package pdftex.def Info: Assumptions.png  used on input line 143.
-(pdftex.def)             Requested size: 722.69823pt x 542.02367pt.
-
-Overfull \hbox (574.37325pt too wide) in paragraph at lines 143--144
-[] []\T1/phv/b/sl/10 (-20) As-sump-tions.[] []\T1/mdbch/m/n/10.95 (-20) {width
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-[2 <./Exhaustive.png> <./Models.png>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-
-Overfull \hbox (257.28426pt too wide) detected at line 166
+ <./Exhaustive.png>]
+Overfull \hbox (257.28426pt too wide) detected at line 171
 [] \OT1/mdbch/m/n/10.95 = \OMS/mdbch/m/n/10.95 ^^@\OT1/mdbch/m/n/10.95 31\OML/m
 dbch/m/it/10.95 :\OT1/mdbch/m/n/10.95 43035 + 0\OML/mdbch/m/it/10.95 :\OT1/mdbc
-h/m/n/10.95 97105 \OMS/mdbch/m/n/10.95 ^^B [] ^^@ \OT1/mdbch/m/n/10.95 0\OML/md
-bch/m/it/10.95 :\OT1/mdbch/m/n/10.95 26034 \OMS/mdbch/m/n/10.95 ^^B [] ^^@ \OT1
-/mdbch/m/n/10.95 1\OML/mdbch/m/it/10.95 :\OT1/mdbch/m/n/10.95 50666 \OMS/mdbch/
-m/n/10.95 ^^B [] \OT1/mdbch/m/n/10.95 + 0\OML/mdbch/m/it/10.95 :\OT1/mdbch/m/n/
-10.95 29002 \OMS/mdbch/m/n/10.95 ^^B []
+h/m/n/10.95 97105 \OMS/mdbch/m/n/10.95 ^^B [][]  ^^@ \OT1/mdbch/m/n/10.95 0\OML
+/mdbch/m/it/10.95 :\OT1/mdbch/m/n/10.95 26034 \OMS/mdbch/m/n/10.95 ^^B [] ^^@ \
+OT1/mdbch/m/n/10.95 1\OML/mdbch/m/it/10.95 :\OT1/mdbch/m/n/10.95 50666 \OMS/mdb
+ch/m/n/10.95 ^^B [][]  \OT1/mdbch/m/n/10.95 + 0\OML/mdbch/m/it/10.95 :\OT1/mdbc
+h/m/n/10.95 29002 \OMS/mdbch/m/n/10.95 ^^B []
  []
 
+
+
 LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
-(Font)              scaled to size 9.60007pt on input line 190.
+(Font)              scaled to size 9.60007pt on input line 195.
 
 
-[3 <./Assumptions.png>] 
+[2 <./Models.png> <./Assumptions.png>] 
 enddocument/afterlastpage: lastpage setting LastPage.
 (A2_report.aux)
  ***********
@@ -1735,16 +1698,16 @@ LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-10-09>
  ***********
 Package rerunfilecheck Info: File `A2_report.out' has not changed.
-(rerunfilecheck)             Checksum: 54817FAE4ED38763681E3DA991CF4331;745.
+(rerunfilecheck)             Checksum: 5F930F09B7AFCB3F0ABCAB8B09401A8F;763.
  ) 
 Here is how much of TeX's memory you used:
- 31836 strings out of 473897
- 585205 string characters out of 5726462
- 999928 words of memory out of 5000000
- 53833 multiletter control sequences out of 15000+600000
- 622483 words of font info for 254 fonts, out of 8000000 for 9000
+ 31872 strings out of 473897
+ 585820 string characters out of 5726462
+ 1006207 words of memory out of 5000000
+ 53865 multiletter control sequences out of 15000+600000
+ 622594 words of font info for 256 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 117i,12n,121p,1008b,488s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,11n,121p,1008b,541s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/charter/bc
 hr8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lm
 ssbx10.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/mathdesign
@@ -1754,9 +1717,9 @@ s/type1/mathdesign/mdbch/md-chr8t.pfb><C:/Users/kirst/AppData/Local/Programs/Mi
 KTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/kirst/AppData/Local/Programs
 /MiKTeX/fonts/type1/urw/helvetic/uhvbo8a.pfb><C:/Users/kirst/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on A2_report.pdf (3 pages, 261792 bytes).
+Output written on A2_report.pdf (2 pages, 261082 bytes).
 PDF statistics:
- 102 PDF objects out of 1000 (max. 8388607)
- 6 named destinations out of 1000 (max. 500000)
+ 103 PDF objects out of 1000 (max. 8388607)
+ 8 named destinations out of 1000 (max. 500000)
  56404 words of extra memory for PDF output out of 61914 (max. 10000000)
 

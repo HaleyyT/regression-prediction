@@ -122,7 +122,7 @@ appeared to be a mix of two results (figure 1). A third model, bothways,
 was constructed which started with the forwards model and removed
 variables to obtain the model in blue (figure 1).
 
-\includegraphics{Exhaustive.png} \{width = 3\} Figure 1
+\begin{figure} \begin{center} \includegraphics[width=0.4\textwidth, height=3in]{Exhaustive} \end{center}\caption{An exhaustive search of linear models for predicting body fat percentage of males} \label{Figure 1} \end{figure}
 
 \subsubsection{Model Analysis}\label{model-analysis}
 
@@ -136,11 +136,14 @@ results to more complex models.
 
 Table 1: A comparison of the backwards, forwards and bothway stepwise
 linear models for predicting body fat percentage of males.
-\includegraphics{Models.png} \{width = 20\%\}
+
+\begin{figure} \begin{center} \includegraphics[width=0.4\textwidth, height=2.5in]{Models} \end{center} \label{Table 1} \end{figure}
 
 \subsubsection{Assumptions}\label{assumptions}
 
-\includegraphics{Assumptions.png}\{width = 300px\} Figure 2
+\begin{figure} \begin{center} \includegraphics[width=0.5\textwidth, height=1.5in]{Assumptions} \end{center} \label{Figure 2} \end{figure}
+
+Figure 2
 
 The assumptions for the bothways model were checked. Whilst there is
 slight divergence from the zero line, the trendline remains near the
@@ -163,28 +166,30 @@ Our final regression model predicts body fat based on the abdomen
 circumference, weight, wrist circumference and bicep circumference. The
 equation for our final model is:
 
-\[\text{Body Fat Percentage} = -31.43035 + 0.97105 \times \text{Abdomen} - 0.26034 \times \text{Weight} - 1.50666 \times \text{Wrist} + 0.29002 \times \text{Bicep}\]
-The estimate column in the table above depicts how a 1 unit increase in
-the specified variable changes the percentage body fat, keeping all
-other variables constant. For our final model for abdomen, a coefficient
-of 0.97 for the abdomen variable means that a 1 cm increase in the
-abdomen circumference corresponds to an increase in the body fat
-percentage by 0.97\%, keeping all other variables constant. For the
-negative coefficients such as -1.506 for wrist, it means the larger the
-wrist circumference associates with lower body fat percentage. The
-R-squared value for the model is 0.7396, meaning that around 74\% of the
-variance in body fat is explained by the given predictors in the final
-model. The overall p-value for the final model is much smaller than
-0.05, meaning that there is a significant relationship between the
-predictors in the final model and body fat percentage. The individual p
-values depicted in the right column of the table shows how significant
-each predictor variable is in the model. Here, the p value for abdomen,
-weight and wrist circumference is much smaller than 0.05, meaning that
-these variables are statistically significant and have a significant
-effect on body fat percentage. However, the p-value for the bicep
-circumference variable is just larger than 0.05, meaning that while it
-is not statistically significant at the 5\% level of significance, it
-has a weaker effect on the body fat percentage.
+\[\text{Body Fat Percentage} = -31.43035 + 0.97105 \times \text{Abdomen} \\
+- 0.26034 \times \text{Weight} - 1.50666 \times \text{Wrist} \\
++ 0.29002 \times \text{Bicep}\] The estimate column in the table above
+depicts how a 1 unit increase in the specified variable changes the
+percentage body fat, keeping all other variables constant. For our final
+model for abdomen, a coefficient of 0.97 for the abdomen variable means
+that a 1 cm increase in the abdomen circumference corresponds to an
+increase in the body fat percentage by 0.97\%, keeping all other
+variables constant. For the negative coefficients such as -1.506 for
+wrist, it means the larger the wrist circumference associates with lower
+body fat percentage. The R-squared value for the model is 0.7396,
+meaning that around 74\% of the variance in body fat is explained by the
+given predictors in the final model. The overall p-value for the final
+model is much smaller than 0.05, meaning that there is a significant
+relationship between the predictors in the final model and body fat
+percentage. The individual p values depicted in the right column of the
+table shows how significant each predictor variable is in the model.
+Here, the p value for abdomen, weight and wrist circumference is much
+smaller than 0.05, meaning that these variables are statistically
+significant and have a significant effect on body fat percentage.
+However, the p-value for the bicep circumference variable is just larger
+than 0.05, meaning that while it is not statistically significant at the
+5\% level of significance, it has a weaker effect on the body fat
+percentage.
 
 %\showmatmethods
 \showacknow

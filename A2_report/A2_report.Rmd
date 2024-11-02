@@ -54,8 +54,7 @@ vignette: >
 
 ## Introduction 
 
-
-  Body fat percentage is difficult and costly to measure and typically requires extensive scans, or complicated procedures in order to obtain. It is important to predict body fat because it is an indicator of various health risks, such as cancers, diabetes, cardiovascular disease, and dementia (Liao et al., 2018). Furthermore, it is associated with obesity, which is a major health concern that impacts over 700 million people around the world (Thomas et al., 2013) . Through a linear regression model, we will be able to discover the variables that influence body fat percentage.
+Body fat percentage is difficult and costly to measure and typically requires extensive scans, or complicated procedures in order to obtain. It is important to predict body fat because it is an indicator of various health risks, such as cancers, diabetes, cardiovascular disease, and dementia (Liao et al., 2018). Furthermore, it is associated with obesity, which is a major health concern that impacts over 700 million people around the world (Thomas et al., 2013) . Through a linear regression model, we will be able to discover the variables that influence body fat percentage.
 
 ### Data set 
 
@@ -73,8 +72,7 @@ $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$
 
   Backwards and forwards models were created by starting with the full and null models and removing/adding variables, respectively. An exhaustive search was also conducted to determine the best model. The backwards model (red) was found by this search, whilst the forwards model (green) appeared to be a mix of two results (figure 1). A third model, bothways, was constructed which started with the forwards model and removed variables to obtain the model in blue (figure 1).
 
-![](Exhaustive.png) {width = 3}
-Figure 1
+\begin{figure} \begin{center} \includegraphics[width=0.4\textwidth, height=3in]{Exhaustive} \end{center}\caption{An exhaustive search of linear models for predicting body fat percentage of males} \label{Figure 1} \end{figure}
 
 ### Model Analysis
 
@@ -83,12 +81,12 @@ Figure 1
 
 
 Table 1: A comparison of the backwards, forwards and bothway stepwise linear models for predicting body fat percentage of males. 
-![](Models.png) {width = 20%}
+\begin{figure} \begin{center} \includegraphics[width=0.4\textwidth, height=2.5in]{Models} \end{center} \label{Table 1} \end{figure}
 
 ### Assumptions
 
 
-![](Assumptions.png){width = 300px}
+\begin{figure} \begin{center} \includegraphics[width=0.5\textwidth, height=1.5in]{Assumptions} \end{center} \label{Figure 2} \end{figure}
 Figure 2
 
   The assumptions for the bothways model were checked. Whilst there is slight divergence from the zero line, the trendline remains near the point where residuals are equal to zero, hence linearity has mostly been satisfied here (figure 2). In the residual vs fitted values plot, as the fitted values increase, the spread of the residuals remain fairly constant and there are no obvious patterns of the plots (figure 2). Hence, homoscedasticity holds for this dataset. In the QQ Plot, the points are mostly close to the reference line, indicating normality (figure 2). Also, due to the large sample size (251), we can use the Central Limit Theorem to denote that the distribution of the mean will be a normal distribution. Independence was assumed. Therefore, all assumptions for linear models were met. The VIF scores of the variables were calculated to check the multicollinearity of the variables, all variables had VIF scores <10 and were retained.
@@ -100,7 +98,9 @@ Figure 2
 
   Our final regression model predicts body fat based on the abdomen circumference, weight, wrist circumference and bicep circumference. The equation for our final model is:
 
-$$\text{Body Fat Percentage} = -31.43035 + 0.97105 \times \text{Abdomen} - 0.26034 \times \text{Weight} - 1.50666 \times \text{Wrist} + 0.29002 \times \text{Bicep}$$
+$$\text{Body Fat Percentage} = -31.43035 + 0.97105 \times \text{Abdomen} \\
+- 0.26034 \times \text{Weight} - 1.50666 \times \text{Wrist} \\
++ 0.29002 \times \text{Bicep}$$
   The estimate column in the table above depicts how a 1 unit increase in the specified variable changes the percentage body fat, keeping all other variables constant. For our final model for abdomen, a coefficient of 0.97 for the abdomen variable means that a 1 cm increase in the abdomen circumference corresponds to an increase in the body fat percentage by 0.97%, keeping all other variables constant. For the negative coefficients such as -1.506 for wrist, it means the larger the wrist circumference associates with lower body fat percentage. 
   The R-squared value for the model is 0.7396, meaning that around 74% of the variance in body fat is explained by the given predictors in the final model. The overall p-value for the final model is much smaller than 0.05, meaning that there is a significant relationship between the predictors in the final model and body fat percentage. The individual p values depicted in the right column of the table shows how significant each predictor variable is in the model. Here, the p value for abdomen, weight and wrist circumference is much smaller than 0.05, meaning that these variables are statistically significant and have a significant effect on body fat percentage. However, the p-value for the bicep circumference variable is just larger than 0.05, meaning that while it is not statistically significant at the 5% level of significance, it has a weaker effect on the body fat percentage. 
 
