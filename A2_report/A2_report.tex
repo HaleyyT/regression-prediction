@@ -1,0 +1,196 @@
+\documentclass[a4paper,11pt,twocolumn,twoside,]{pinp}
+
+%% Some pieces required from the pandoc template
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% Use the lineno option to display guide line numbers if required.
+% Note that the use of elements such as single-column equations
+% may affect the guide line number alignment.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% pinp change: the geometry package layout settings need to be set here, not in pinp.cls
+\geometry{layoutsize={0.95588\paperwidth,0.98864\paperheight},%
+  layouthoffset=0.02206\paperwidth, layoutvoffset=0.00568\paperheight}
+
+\definecolor{pinpblue}{HTML}{185FAF}  % imagecolorpicker on blue for new R logo
+\definecolor{pnasbluetext}{RGB}{101,0,0} %
+
+
+
+\title{Predicting Body Fat Percentage of Males}
+
+\author[]{}
+
+
+\setcounter{secnumdepth}{0}
+
+% Please give the surname of the lead author for the running footer
+\leadauthor{}
+
+% Keywords are not mandatory, but authors are strongly encouraged to provide them. If provided, please include two to five keywords, separated by the pipe symbol, e.g:
+ 
+
+\begin{abstract}
+The key determinants of male body fat percentage based on their physical
+measurements, were predicted using a linear regression model. Multiple
+statistical models including forward and backwards stepwise selection
+models, exhaustive and VIF, were used to obtain our model. Multiple
+physical features that affect body fat, including the circumferences of
+their abdomen, weight, wrist and bicep; however, physical body parts
+such as the hip had non-significant impacts on body fat percentage.
+Hence, our findings provide useful insights into the main variables that
+affect a male's body fat percentage, which would be valuable in health
+assessments, and could aid with identifying the risk of other health
+conditions.
+\end{abstract}
+
+\dates{This version was compiled on \today} 
+
+
+% initially we use doi so keep for backwards compatibility
+% new name is doi_footer
+
+
+\begin{document}
+
+% Optional adjustment to line up main text (after abstract) of first page with line numbers, when using both lineno and twocolumn options.
+% You should only change this length when you've finalised the article contents.
+\verticaladjustment{-2pt}
+
+\maketitle
+\thispagestyle{firststyle}
+\ifthenelse{\boolean{shortarticle}}{\ifthenelse{\boolean{singlecolumn}}{\abscontentformatted}{\abscontent}}{}
+
+% If your first paragraph (i.e. with the \dropcap) contains a list environment (quote, quotation, theorem, definition, enumerate, itemize...), the line after the list may have some extra indentation. If this is the case, add \parshape=0 to the end of the list environment.
+
+\acknow{This template package builds upon, and extends, the work of the
+excellent \href{https://cran.r-project.org/package=rticles}{rticles}
+package, and both packages rely on the
+\href{http://www.pnas.org/site/authors/latex.xhtml}{PNAS LaTeX} macros.
+Both these sources are gratefully acknowledged as this work would not
+have been possible without them. Our extensions are under the same
+respective licensing term
+(\href{https://www.gnu.org/licenses/gpl-3.0.en.html}{GPL-3} and
+\href{https://www.latex-project.org/lppl/}{LPPL (\textgreater= 1.3)}).
+We would also like to thank our demonstrators, tutors and markers for
+their valuable feedback.}
+
+\subsection{Introduction}\label{introduction}
+
+Body fat percentage is difficult and costly to measure and typically
+requires extensive scans, or complicated procedures in order to obtain.
+It is important to predict body fat because it is an indicator of
+various health risks, such as cancers, diabetes, cardiovascular disease,
+and dementia (Liao et al., 2018). Furthermore, it is associated with
+obesity, which is a major health concern that impacts over 700 million
+people around the world (Thomas et al., 2013) . Through a linear
+regression model, we will be able to discover the variables that
+influence body fat percentage.
+
+\subsubsection{Data set}\label{data-set}
+
+The data used for the creation of the model was obtained from statistics
+online computational resource (SOCR) and contains the data taken from
+252 men. The variables collected included age, weight, height, the
+circumference (cm) of 10 body parts, underwater density and body fat
+percentage. Underwater density was obtained by comparing the weight of
+participants when in the air and when submerged underwater, this was
+then used to calculate body fat percentage using Siri's equation
+(below). We removed the underwater density in the calculations of our
+models as it was used to determine body fat. After initial
+visualisations and analysis it was determined that the data from the
+participant in row 39 was an outlier and resulted in skewed results,
+therefore this row was removed from the data before further analysis.
+\[\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450\]
+Information on if the data was collected independently through a random
+sampling process was not provided and hence we cannot state the
+assumption for independence is satisfied. However, for the purpose of
+this analysis, we will assume that the data was collected independently.
+
+\subsection{Analysis}\label{analysis}
+
+\subsubsection{Model construction}\label{model-construction}
+
+Backwards and forwards models were created by starting with the full and
+null models and removing/adding variables, respectively. An exhaustive
+search was also conducted to determine the best model. The backwards
+model (red) was found by this search, whilst the forwards model (green)
+appeared to be a mix of two results (figure 1). A third model, bothways,
+was constructed which started with the forwards model and removed
+variables to obtain the model in blue (figure 1).
+
+\includegraphics{Exhaustive.png} \{width = 3\} Figure 1
+
+\subsubsection{Model Analysis}\label{model-analysis}
+
+The output of all three models, as well as their R\^{}2 scores and AIC
+values were compared, the R\^{}2 (adjusted) values differed by 0.008
+(0.005) and the AIC values varied by less than 2 units (Table 1). These
+variations are negligible and hence, the simplest model, both ways, was
+selected for further analysis. This model is less computationally
+exhaustive and easier to obtain measurements for whilst having similar
+results to more complex models.
+
+Table 1: A comparison of the backwards, forwards and bothway stepwise
+linear models for predicting body fat percentage of males.
+\includegraphics{Models.png} \{width = 20\%\}
+
+\subsubsection{Assumptions}\label{assumptions}
+
+\includegraphics{Assumptions.png}\{width = 300px\} Figure 2
+
+The assumptions for the bothways model were checked. Whilst there is
+slight divergence from the zero line, the trendline remains near the
+point where residuals are equal to zero, hence linearity has mostly been
+satisfied here (figure 2). In the residual vs fitted values plot, as the
+fitted values increase, the spread of the residuals remain fairly
+constant and there are no obvious patterns of the plots (figure 2).
+Hence, homoscedasticity holds for this dataset. In the QQ Plot, the
+points are mostly close to the reference line, indicating normality
+(figure 2). Also, due to the large sample size (251), we can use the
+Central Limit Theorem to denote that the distribution of the mean will
+be a normal distribution. Independence was assumed. Therefore, all
+assumptions for linear models were met. The VIF scores of the variables
+were calculated to check the multicollinearity of the variables, all
+variables had VIF scores \textless10 and were retained.
+
+\subsection{Results}\label{results}
+
+Our final regression model predicts body fat based on the abdomen
+circumference, weight, wrist circumference and bicep circumference. The
+equation for our final model is:
+
+\[\text{Body Fat Percentage} = -31.43035 + 0.97105 \times \text{Abdomen} - 0.26034 \times \text{Weight} - 1.50666 \times \text{Wrist} + 0.29002 \times \text{Bicep}\]
+The estimate column in the table above depicts how a 1 unit increase in
+the specified variable changes the percentage body fat, keeping all
+other variables constant. For our final model for abdomen, a coefficient
+of 0.97 for the abdomen variable means that a 1 cm increase in the
+abdomen circumference corresponds to an increase in the body fat
+percentage by 0.97\%, keeping all other variables constant. For the
+negative coefficients such as -1.506 for wrist, it means the larger the
+wrist circumference associates with lower body fat percentage. The
+R-squared value for the model is 0.7396, meaning that around 74\% of the
+variance in body fat is explained by the given predictors in the final
+model. The overall p-value for the final model is much smaller than
+0.05, meaning that there is a significant relationship between the
+predictors in the final model and body fat percentage. The individual p
+values depicted in the right column of the table shows how significant
+each predictor variable is in the model. Here, the p value for abdomen,
+weight and wrist circumference is much smaller than 0.05, meaning that
+these variables are statistically significant and have a significant
+effect on body fat percentage. However, the p-value for the bicep
+circumference variable is just larger than 0.05, meaning that while it
+is not statistically significant at the 5\% level of significance, it
+has a weaker effect on the body fat percentage.
+
+%\showmatmethods
+\showacknow
+
+
+
+
+
+\end{document}
