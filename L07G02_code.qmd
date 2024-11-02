@@ -36,7 +36,6 @@ glimpse(old_data)
 glimpse(data1)
 ```
 
-
 ```{r}
 old_data_model <- lm(Body_fat ~ . , data = old_data)
 
@@ -49,6 +48,7 @@ summary(data1_model)
 
 
 ```
+
 ```{r}
 res = bind_rows(broom::glance(old_data_model), 
                 broom::glance(data1_model))
@@ -64,7 +64,6 @@ res |> pivot_longer(
                  decimals = 2) |> 
   gt::fmt_missing()
 ```
-
 
 ```{r}
 library(car)
@@ -82,14 +81,10 @@ vif_data1_model <- vif(data1_model)
 print(vif_data1_model)
 ```
 
-
 ```{r}
 data = data1
 glimpse(data)
 ```
-
-
-
 
 ## Visualizations
 
@@ -140,16 +135,12 @@ p2 = plot_grid(thighfat, hipfat, abfat, weightfat)
 ggsave("vis2.png")
 ```
 
-
 ```{r}
 data <- data[-39, ] # remove the outlier 
 
 ```
 
-
-
-
-Forward Selection Model 
+Forward Selection Model
 
 ```{r}
 null_model <- lm(Body_fat ~ 1, data = data) # The null model
@@ -166,16 +157,22 @@ Backward Selection Model
 step_backward <- step(full_model, direction = "backward", trace = FALSE)
 summary(step_backward)
 ```
+
+```{r}
+step_for_back = update(step_forward, . ~ . - Thigh)
+#summary(step_for_back)
+step_for_back = update(step_for_back, . ~ . - Age)
+summary(step_for_back)
+```
+
 ```{r}
 ncol(data)
 ```
 
-
 ```{r}
-sjPlot::tab_model(step_forward, step_backward, show.ci = FALSE, show.aic = TRUE, 
-                  dv.labels = c("Forward model", "Backward model"))
+sjPlot::tab_model(step_forward, step_backward, step_for_back, show.ci = FALSE, show.aic = TRUE, 
+                  dv.labels = c("Forward model", "Backward model", "Bothway model"))
 ```
-
 
 Exhaustive
 
@@ -185,10 +182,12 @@ exh=regsubsets(Body_fat~.,data = data,nvmax =NULL,method="exhaustive")
 plot(exh,scale="bic")
 
 ```
+
 ```{r}
 summary(updated_stepwise)
 autoplot(updated_stepwise, which = 1:2)
 ```
+
 ```{r}
 final_model <- lm(formula = Body_fat ~ Age + Weight + Neck + Abdomen + Hip + 
     Thigh + Forearm + Wrist, data = data)
@@ -196,15 +195,13 @@ final_model <- lm(formula = Body_fat ~ Age + Weight + Neck + Abdomen + Hip +
 
 ```
 
-
-
-
 ```{r}
 both_stepwise_models <- lm(formula = Body_fat ~ Age + Weight + Neck + Abdomen + Hip + 
     Thigh + Forearm + Wrist, data = data)
 vif_both_stepwise_models <- vif(both_stepwise_models)
 print(vif_both_stepwise_models)
 ```
+
 ```{r}
 new_model <- lm(formula = Body_fat ~ Age + Neck + Abdomen +
     Thigh + Forearm + Wrist, data = data)
@@ -219,7 +216,6 @@ forward_model_selection <- lm(formula = Body_fat ~ Abdomen + Weight + Wrist + Bi
 
 autoplot(forward_model_selection, which = 1:2)
 ```
-
 
 $$
 \text{Body_fat} = \beta_0 + \beta_1 \cdot \text{Abdomen} + \beta_2 \cdot \text{Weight} + \beta_3 \cdot \text{Wrist} + \beta_4 \cdot \text{Forearm} + \beta_5 \cdot \text{Neck} + \beta_6 \cdot \text{Age} + \beta_7 \cdot \text{Thigh} + \beta_8 \cdot \text{Hip}
