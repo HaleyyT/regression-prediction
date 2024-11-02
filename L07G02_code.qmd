@@ -8,6 +8,8 @@ editor: visual
 
 hello this is a test
 
+\##
+
 ```{r}
 #Loading Necessary packages
 library(tidyverse)
@@ -18,7 +20,7 @@ library(cowplot)
 
 #Importing and overview of data
 old_data = read.csv("SOCR_Data_BMI_Regression.csv")
-glimpse(old_data)
+#glimpse(old_data)
 
 #creating new column names
 newnames = c("Underwater_density", "Body_fat", "Age", "Height", "Weight", "Neck", "Chest", "Abdomen", "Hip", "Thigh", "Knee", "Ankle", "Bicep", "Forearm", "Wrist")
@@ -26,7 +28,7 @@ newnames = c("Underwater_density", "Body_fat", "Age", "Height", "Weight", "Neck"
 colnames(old_data) = newnames
 
 data1 = dplyr::select(old_data,-1)
-summary(data1)
+#summary(data1)
 
 
 ```
@@ -135,12 +137,16 @@ p2 = plot_grid(thighfat, hipfat, abfat, weightfat)
 ggsave("vis2.png")
 ```
 
+\##
+
 ```{r}
 data <- data[-39, ] # remove the outlier 
 
 ```
 
 Forward Selection Model
+
+\##
 
 ```{r}
 null_model <- lm(Body_fat ~ 1, data = data) # The null model
@@ -153,10 +159,14 @@ summary(step_forward)
 
 Backward Selection Model
 
+\##
+
 ```{r}
 step_backward <- step(full_model, direction = "backward", trace = FALSE)
 summary(step_backward)
 ```
+
+\##
 
 ```{r}
 step_for_back = update(step_forward, . ~ . - Thigh)
@@ -168,6 +178,10 @@ summary(step_for_back)
 ```{r}
 ncol(data)
 ```
+
+\##
+
+NEED THE TABLE FROM THIS
 
 ```{r}
 sjPlot::tab_model(step_forward, step_backward, step_for_back, show.ci = FALSE, show.aic = TRUE, 
