@@ -17,18 +17,79 @@ library(MASS)
 library(cowplot)
 
 #Importing and overview of data
-data = read.csv("SOCR_Data_BMI_Regression.csv")
-glimpse(data)
+old_data = read.csv("SOCR_Data_BMI_Regression.csv")
+glimpse(old_data)
 
 #creating new column names
 newnames = c("Underwater_density", "Body_fat", "Age", "Height", "Weight", "Neck", "Chest", "Abdomen", "Hip", "Thigh", "Knee", "Ankle", "Bicep", "Forearm", "Wrist")
 #Implementing the column names
-colnames(data) = newnames
-data = dplyr::select(data,-1)
-summary(data)
+colnames(old_data) = newnames
+
+data1 = dplyr::select(old_data,-1)
+summary(data1)
 
 
 ```
+
+```{r}
+glimpse(old_data)
+glimpse(data1)
+```
+
+
+```{r}
+old_data_model <- lm(Body_fat ~ . , data = old_data)
+
+data1_model <- lm(Body_fat ~ ., data = data1)
+
+# Compare the two models
+summary(old_data_model)
+summary(data1_model)
+
+
+
+```
+```{r}
+res = bind_rows(broom::glance(old_data_model), 
+                broom::glance(data1_model))
+res$model= c("old_data_model","data1_model")
+res |> pivot_longer(
+  cols = -model, 
+  names_to = "metric", 
+  values_to = "value") |> 
+  pivot_wider(
+    names_from = "model") |> 
+  gt::gt() |> 
+  gt::fmt_number(columns = 2:3, 
+                 decimals = 2) |> 
+  gt::fmt_missing()
+```
+
+
+```{r}
+library(car)
+vif_old_data_model_values <- vif(old_data_model)
+print(vif_old_data_model_values)
+
+
+
+
+```
+
+```{r}
+
+vif_data1_model <- vif(data1_model)
+print(vif_data1_model)
+```
+
+
+```{r}
+data = data1
+glimpse(data)
+```
+
+
+
 
 ## Visualizations
 
@@ -79,16 +140,65 @@ p2 = plot_grid(thighfat, hipfat, abfat, weightfat)
 ggsave("vis2.png")
 ```
 
-## Chengxi code work space
+
+
+
+
+
+Forward Selection Model 
 
 ```{r}
-null_model <- lm(Body_fat ~ 1, data = data)
-full_model <- lm(Body_fat ~ ., data = data)
+null_model <- lm(Body_fat ~ 1, data = data) # The null model
+full_model <- lm(Body_fat ~ ., data = data) # The full model 
 step_forward <- step(null_model, 
                      scope = list(lower = null_model, upper = full_model), 
                      direction = "forward", trace = "false")
 summary(step_forward)
 ```
+
+Backward Selection Model
+
+```{r}
+step_backward <- step(full_model, direction = "backward", trace = FALSE)
+summary(step_backward)
+```
+```{r}
+ncol(data)
+```
+
+
+Exhaustive
+
+```{r}
+library(leaps)
+exhaustive = regsubsets(Body_fat ~ ., data = data, nvmax = 14)
+summary(exhaustive)
+```
+```{r}
+summary(updated_stepwise)
+autoplot(updated_stepwise, which = 1:2)
+```
+```{r}
+final_model <- lm(formula = Body_fat ~ Age + Weight + Neck + Abdomen + Hip + 
+    Thigh + Forearm + Wrist, data = data)
+
+
+```
+
+```{r}
+both_stepwise_models <- lm(formula = Body_fat ~ Age + Weight + Neck + Abdomen + Hip + 
+    Thigh + Forearm + Wrist, data = data)
+vif_both_stepwise_models <- vif(both_stepwise_models)
+print(vif_both_stepwise_models)
+```
+```{r}
+new_model <- lm(formula = Body_fat ~ Age + Neck + Abdomen +
+    Thigh + Forearm + Wrist, data = data)
+
+vif_new_model <- vif(new_model)
+print(vif_new_model)
+```
+
 
 $$
 \text{Body_fat} = \beta_0 + \beta_1 \cdot \text{Abdomen} + \beta_2 \cdot \text{Weight} + \beta_3 \cdot \text{Wrist} + \beta_4 \cdot \text{Forearm} + \beta_5 \cdot \text{Neck} + \beta_6 \cdot \text{Age} + \beta_7 \cdot \text{Thigh} + \beta_8 \cdot \text{Hip}
