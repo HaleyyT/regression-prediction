@@ -40,6 +40,7 @@ skip_final_break: true
 
 # Optional: Bibliography 
 bibliography: pinp
+nocite: "@*"
 
 # Produce a pinp document
 output: pinp::pinp
@@ -54,7 +55,7 @@ vignette: >
 
 ## Introduction 
 
-Body fat percentage is difficult and costly to measure and typically requires extensive scans, or complicated procedures in order to obtain. It is important to predict body fat because it is an indicator of various health risks, such as cancers, diabetes, cardiovascular disease, and dementia (Liao et al., 2018). Furthermore, it is associated with obesity, which is a major health concern that impacts over 700 million people around the world (Thomas et al., 2013) . Through a linear regression model, we will be able to discover the variables that influence body fat percentage.
+Body fat percentage is difficult and costly to measure and typically requires extensive scans, or complicated procedures in order to obtain. It is important to predict body fat because it is an indicator of various health risks, such as cancers, diabetes, cardiovascular disease, and dementia [@chest_width]. Furthermore, it is associated with obesity, which is a major health concern that impacts over 700 million people around the world [@whole_body_fat]. Through a linear regression model, we will be able to discover the variables that influence body fat percentage.
 
 ### Data set 
 
