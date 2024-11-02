@@ -141,6 +141,10 @@ ggsave("vis2.png")
 ```
 
 
+```{r}
+data <- data[-39, ] # remove the outlier 
+
+```
 
 
 
@@ -167,12 +171,19 @@ ncol(data)
 ```
 
 
+```{r}
+sjPlot::tab_model(step_forward, step_backward, show.ci = FALSE, show.aic = TRUE, 
+                  dv.labels = c("Forward model", "Backward model"))
+```
+
+
 Exhaustive
 
 ```{r}
 library(leaps)
-exhaustive = regsubsets(Body_fat ~ ., data = data, nvmax = 14)
-summary(exhaustive)
+exh=regsubsets(Body_fat~.,data = data,nvmax =NULL,method="exhaustive")
+plot(exh,scale="bic")
+
 ```
 ```{r}
 summary(updated_stepwise)
@@ -184,6 +195,9 @@ final_model <- lm(formula = Body_fat ~ Age + Weight + Neck + Abdomen + Hip +
 
 
 ```
+
+
+
 
 ```{r}
 both_stepwise_models <- lm(formula = Body_fat ~ Age + Weight + Neck + Abdomen + Hip + 
@@ -197,6 +211,13 @@ new_model <- lm(formula = Body_fat ~ Age + Neck + Abdomen +
 
 vif_new_model <- vif(new_model)
 print(vif_new_model)
+```
+
+```{r}
+forward_model_selection <- lm(formula = Body_fat ~ Abdomen + Weight + Wrist + Bicep + Age + 
+    Thigh, data = data)
+
+autoplot(forward_model_selection, which = 1:2)
 ```
 
 
