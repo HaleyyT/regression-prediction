@@ -338,6 +338,58 @@ summary(VIF_model2)
 ```
 
 ```{r}
+colnames(data)
+
+
+```
+
+
+
+```{r}
+# Out of sample performance (code based from lecture slides)
+
+n = nrow(data)
+n_train = floor(0.8*n)
+n_test = n - n_train
+grp_labs = rep(c("Train","Test"), times = c(n_train, n_test)) 
+data$grp = sample(grp_labs)
+train_dat = data |> filter(grp == "Train")
+lm_full_train = lm(Body_fat ~ Abdomen + Weight + Wrist + Bicep, data = train_dat)
+test_dat = data |> filter(grp == "Test")
+full_pred = predict(lm_full_train, newdata = test_dat)
+```
+
+```{r}
+full_mse = mean((test_dat$Body_fat - full_pred)^2)
+full_mae = mean(abs(test_dat$Body_fat - full_pred))
+full_mae
+c(sqrt(full_mse), full_mae)
+
+
+```
+
+```{r}
+# 10-Fold cross validation
+
+library(caret)
+cv_full = train(
+  Body_fat ~ Abdomen + Weight + Wrist + Bicep, data,
+  method = "lm",
+  trControl = trainControl(
+    method = "cv", number = 10,
+    verboseIter = FALSE
+  )
+)
+cv_full
+
+```
+
+
+
+
+
+
+```{r}
 library(caret)
 library(car)
 
