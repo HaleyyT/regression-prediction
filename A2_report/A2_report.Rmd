@@ -95,7 +95,9 @@ The R-squared value for the model is 0.7396, meaning that around 74% of the vari
 
 ### Out of sample data
 
-## Disscusion
+We have conducted a 10-fold cross validation where 90% of the data is trained and the remaining 10% is tested. In the output, the RMSE is 4.272, which is a measure of how close the fitted values are to the actual values (Bobitt, 2021), and the MAE is 3.558, which is a measure of the average of the absolute errors between the fitted and actual values (MathBlog, 2023). The relatively low numbers for both the RMSE and MAE signifies that the accuracy of the model is fairly high and that it is good for predicting the percentage Body Fat based on the predictors in the model. 
+
+## Discussion
 
 Despite finding the most optimal model for predicting the body fat percentage there are limitations that need to be addressed. The assumptions that we have made when building this model includes linearity, homoscedasticity, normality of the residuals and independence of the data points, and the model may not hold if any of these assumptions are broken. For example, if a small portion of the subjects are related to one another, then the predictor variables in the final model may be correlated with one another for these people due to similar genetics. This issue could be addressed in future research by sampling people from different backgrounds and lifestyles to better represent the population. Another limitation with the study is that there may be variables influencing body fat but are not a part of the original dataset, such as lifestyle, diet and gender. This limitation could be overcome in future research by ensuring that there are more variables that are taken into account and including other genders it future studies as currently this model can only predict the body fat of males.
 
