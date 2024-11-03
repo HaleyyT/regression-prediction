@@ -49,10 +49,10 @@ Body fat percentage is difficult and costly to measure and typically requires ex
 
 ### Data set
 
-The data of 252 men was takenfrom statistics online computational resource (SOCR), with variables age, weight, height, the circumference (cm) of 10 body parts, underwater density and body fat percentage. Underwater density was obtained by comparing the weight of participants when in the air and when submerged underwater, this was then used to calculate body fat percentage using Siri’s equation [@SOCR_data]. A distribution of the data is below \ref{bodyfat}. $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$ As underwater density was used to determine body fat, it was removed from the dataset. Further analysis determined that the data from the participant in row 39 was an outlier, resulting in skewed results and affected linearity, therefore this row was removed.Information on if the data was collected independently through a random sampling process was not provided and hence we cannot state the assumption for independence is satisfied.
+The data of 252 men was taken from statistics online computational resource (SOCR), with variables age, weight, height, the circumference (cm) of 10 body parts, underwater density and body fat percentage. Underwater density was obtained by comparing the weight of participants when in the air and when submerged underwater, this was then used to calculate body fat percentage using Siri’s equation [@SOCR_data]. A distribution of the data is below \ref{bodyfat}. $$\text{Body Fat Percentage} = \frac{495}{\text{Body Density}} - 450$$ As underwater density was used to determine body fat, it was removed from the dataset. Further analysis determined that the data from the participant in row 39 was an outlier, resulting in skewed results and affected linearity, therefore this row was removed.
 
 ```{=tex}
-\begin{figure}[h] \centering \includegraphics[width=0.3\textwidth, height=0.75in]{bodyfat}\caption{Distribution of the body fat percentage of 252 males} \label{bodyfat} \end{figure}
+\begin{figure}[h] \centering \includegraphics[width=0.3\textwidth, height=0.8in]{bodyfat}\caption{Distribution of the body fat percentage of 252 males} \label{bodyfat} \end{figure}
 ```
 ## Analysis
 
@@ -73,39 +73,47 @@ The output of all three models, as well as their $R^2$ scores and AIC values wer
 ### Assumptions
 
 ```{=tex}
-\begin{figure}[h] \centering \includegraphics[width=0.5\textwidth, height=1.5in]{Assumptions}\caption{Assumptions of final model} \label{Assumptions} \end{figure}
+\begin{figure}[h] \centering \includegraphics[width=0.5\textwidth, height=1.5in]{Assumptions}\caption{Assumptions of final model} \label{Assumption} \end{figure}
 ```
-The assumptions for the bothways model were checked. Whilst there is slight divergence from the zero line, the trendline remains near the point where residuals are equal to zero, hence linearity has mostly been satisfied \ref{Assumptions}. In the residual vs fitted values plot, as the fitted values increase, the spread of the residuals remain fairly constant and there are no obvious patterns of the plots \ref{Assumptions}. Hence, homoscedasticity holds for this dataset. In the QQ Plot, the points are mostly close to the reference line, indicating normality \ref{Assumptions}. Also, due to the large sample size (251), we can use the Central Limit Theorem to denote that the distribution of the mean will be a normal distribution. Independence could not be confirmed. The VIF scores of the variables were calculated to check the multicollinearity of the variables, all variables had VIF scores \<10 and were retained.
+The assumptions for the bothways model were checked. Whilst there is slight divergence from the zero line, the trendline remains near the point where residuals are equal to zero, hence linearity has mostly been satisfied \ref{Assumption}. In the residual vs fitted values plot\ref{Assumption}, as the fitted values increase, the spread of the residuals remain fairly constant and there are no obvious patterns of the plots, hence, homoscedasticity holds for this model. In the QQ plot\ref{Assumption}, the points are mostly close to the reference line, and the density plot \ref{bodyfat}, indicate normality. Information on if the data was collected independently through a random sampling process was not provided and hence it cannot be stated if the assumption for independence is met. The VIF scores of the variables were calculated to check the multicollinearity of the variables, all variables had VIF scores \<10 and were retained.
 
 ## Results
 
 ### Model
 
-Our final regression model predicts body fat based on the abdomen circumference, weight, wrist circumference and bicep circumference. The equation for our final model is:
-
-$\text{Body Fat Percentage} = -31.43035 +0.97105 \times \text{Abdomen} - 0.26034 \times \text{Weight} - 1.50666 \times \text{Wrist} + 0.29002 \times \text{Bicep}$
+The final regression model predicts body fat based on the abdomen circumference, weight, wrist circumference and bicep circumference using the following equation: $\text{Body Fat Percentage} = -31.43035 +0.97105 \times \text{Abdomen} - 0.26034 \times \text{Weight} - 1.50666 \times \text{Wrist} + 0.29002 \times \text{Bicep}$
 
 ### Interpretation
 
-The estimate column \ref{Table} depicts how a 1 unit increase in the specified variable changes the percentage body fat, keeping all other variables constant. For the final model abdomen has a coefficient of 0.97 meaning that a 1 cm increase in abdomen circumference corresponds to body fat increasing 0.97%, keeping all other variables constant. For the negative coefficients such as -1.506 for wrist, it means the larger the wrist circumference associates with lower body fat percentage.
+The estimate column \ref{Table} depicts how a 1 unit increase in the specified variable changes the percentage body fat, keeping all other variables constant. Abdomen has a coefficient of 0.97 meaning that a 1 cm increase in abdomen circumference corresponds to body fat increasing 0.97%, keeping all other variables constant. The negative coefficients such as -1.506 for wrist, indicate that larger wrist circumferences are associated with lower body fat percentage.
 
 ### Metrics
 
-The R-squared value for the model is 0.7396, meaning that around 74% of the variance in body fat is explained by the given predictors in the final model. The overall p-value for the final model is \<0.001, hence there is a significant relationship between the predictors in the final model and body fat percentage. The individual p values depicted in the right column of the table depict the significance of each predictor variable in the model. Abdomen, weight and wrist circumference have p-values \< 0.001, indicating that they have a significant effect on body fat percentage. The p-value for the bicep circumference is just \>0.05, whilst not statistically ($a=0.05$), it is still an important predictor.
+The $R^2$ value is 0.7396, meaning that $\approx74\%$ of the variance in body fat is explained by the given predictors. The overall p-value = <0.001, indicating a significant relationship between predictors and body fat percentage. The individual p-values depicted in the right column of the table \ref{Table} show the significance of each predictor. Abdomen, weight and wrist circumference have p-values < 0.001, indicating a significant effect on body fat percentage. The p-value for the bicep circumference is just \>0.05, whilst not statistically significant ($a=0.05$), it is still an important predictor.
 
 ### Out of sample data
 
-We have conducted a 10-fold cross validation where 90% of the data is trained and the remaining 10% is tested. In the output, the RMSE is 4.272, which is a measure of how close the fitted values are to the actual values [@Bobitt2021], and the MAE is 3.558, which is a measure of the average of the absolute errors between the fitted and actual values [@MathBlog2023]. The relatively low numbers for both the RMSE and MAE signifies that the accuracy of the model is fairly high and that it is good for predicting the percentage Body Fat based on the predictors in the model. 
+We have conducted a 10-fold cross validation where 90% of the data is trained and the remaining 10% is tested. In the output, the RMSE is 4.272, which is a measure of how close the fitted values are to the actual values [@Bobitt2021], and the MAE, a measure of the average of the absolute errors between the fitted and actual values, is 3.558 [@MathBlog2023]. The small RMSE and MAE values signify fairly high accuracy of the model making it good at predicting body fat percentage. 
 
 ## Discussion
 
-Despite finding the most optimal model for predicting the body fat percentage there are limitations that need to be addressed. The assumptions that we have made when building this model includes linearity, homoscedasticity, normality of the residuals and independence of the data points, and the model may not hold if any of these assumptions are broken. For example, if a small portion of the subjects are related to one another, then the predictor variables in the final model may be correlated with one another for these people due to similar genetics. This issue could be addressed in future research by sampling people from different backgrounds and lifestyles to better represent the population. Another limitation with the study is that there may be variables influencing body fat but are not a part of the original dataset, such as lifestyle, diet and gender. This limitation could be overcome in future research by ensuring that there are more variables that are taken into account and including other genders it future studies as currently this model can only predict the body fat of males.
+Despite finding the most optimal model for predicting the body fat percentage there are limitations that need to be addressed. The model may not hold if any of the assumptions made are broken, e.g. if a small portion of the subjects are related to one another, then the predictor variables in the final model may be correlated with one another for these people due to similar genetics. This issue could be addressed in future research by sampling people from different backgrounds and lifestyles to better represent the population. Another limitation with the study is that there may be variables influencing body fat but are not a part of the original dataset, such as lifestyle, diet and gender. Which could be overcome in future research by ensuring that there are more variables that are taken into account and including other genders it future studies as currently this model can only predict the body fat of males.
 
 ## Conclusion
 
 In conclusion, this study provides a valuable insight into the physical features of a man that most significantly contribute to the percentage of body fat. The strength of the model lies in the high R-squared value as well as removing variables with high multicollinearity and how the variables in the final model significantly contribute to the model. This model is able to be applied in numerous ways, especially within the health sector where controlling the amount of body fat is critical in addressing health issues.
 
+
+
+
+
+
+
 # Appendix
+
+
+
+
 
 1.  
 
