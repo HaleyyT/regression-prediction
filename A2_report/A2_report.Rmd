@@ -54,6 +54,11 @@ The data of 252 men was taken from statistics online computational resource (SOC
 ```{=tex}
 \begin{figure}[h] \centering \includegraphics[width=0.3\textwidth, height=0.8in]{bodyfat}\caption{Distribution of the body fat percentage of 252 males} \label{bodyfat} \end{figure}
 ```
+
+
+<br>
+
+
 ## Analysis
 
 ### Model construction
@@ -104,10 +109,10 @@ Despite finding the most optimal model for predicting the body fat percentage th
 In conclusion, this study provides a valuable insight into the physical features of a man that most significantly contribute to the percentage of body fat. The strength of the model lies in the high R-squared value as well as removing variables with high multicollinearity and how the variables in the final model significantly contribute to the model. This model is able to be applied in numerous ways, especially within the health sector where controlling the amount of body fat is critical in addressing health issues.
 
 
+<br>
 
 
-
-
+<br>
 
 # Appendix
 
@@ -115,20 +120,14 @@ In conclusion, this study provides a valuable insight into the physical features
 
 
 
-1.  
 
-    ```{=tex}
-    \begin{figure}[h] \includegraphics[width=0.5\textwidth, height=1.5in]{Exhaustive}\caption{An exhaustive search of linear models for predicting body fat percentage of males} \end{figure}
-    ```
+\begin{figure}[h] \includegraphics[width=0.5\textwidth, height=1.5in]{Exhaustive}\caption{An exhaustive search of linear models for predicting body fat percentage of males} \end{figure}
+  
+  
+\begin{table}[h] \caption{ A comparison of the backwards, forwards and bothway stepwise linear models for predicting body fat percentage of males.} \includegraphics[width=0.5\textwidth, height=2.5in]{Models} \end{table}
+   
 
-2.  
-
-    ```{=tex}
-    \begin{table}[h] \caption{ A comparison of the backwards, forwards and bothway stepwise linear models for predicting body fat percentage of males.} \includegraphics[width=0.5\textwidth, height=2.5in]{Models} \end{table}
-    ```
-
-3.  
-
-    ```{=tex}
-    \begin{figure}[h] \includegraphics[width=0.5\textwidth, height=1.25in]{Assumptions}\caption{Assumptions of final model} \end{figure}
-    ```
+\begin{figure}[h] \includegraphics[width=0.5\textwidth, height=1.25in]{Assumptions}\caption{Assumptions of final model} \end{figure}
+  
+  
+\begin{figure}[h] \includegraphics[width=0.5\textwidth, height=1.25in]{out_sample}\caption{Out-of-sample performance metrics for final model} \end{figure}

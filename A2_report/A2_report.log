@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2024.11.3)  3 NOV 2024 14:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (MiKTeX 24.4) (preloaded format=pdflatex 2024.11.3)  3 NOV 2024 14:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1660,13 +1660,13 @@ File: Models.png Graphic file (type png)
 <use Models.png>
 Package pdftex.def Info: Models.png  used on input line 124.
 (pdftex.def)             Requested size: 195.85298pt x 180.67505pt.
-<Assumptions.png, id=70, 429.85594pt x 282.30469pt>
+<Assumptions.png, id=70, 494.59781pt x 301.8778pt>
 File: Assumptions.png Graphic file (type png)
 <use Assumptions.png>
 Package pdftex.def Info: Assumptions.png  used on input line 128.
-(pdftex.def)             Requested size: 244.83022pt x 108.40549pt.
+(pdftex.def)             Requested size: 244.82289pt x 108.40414pt.
 
-Overfull \hbox (6.75526pt too wide) in paragraph at lines 128--128
+Overfull \hbox (6.74794pt too wide) in paragraph at lines 128--128
  [][] 
  []
 
@@ -1708,28 +1708,18 @@ h/m/it/10.95 :\OT1/mdbch/m/n/10.95 (+20) 26034 \OMS/mdbch/m/n/10.95 ^^B
 
 
 
-LaTeX Font Info:    Font shape `T1/mdbch/b/n' will be
-(Font)              scaled to size 10.51207pt on input line 182.
-
-Package natbib Warning: Citation `Bobitt2021' on page 2 undefined on input line
- 182.
-
-
-Package natbib Warning: Citation `MathBlog2023' on page 2 undefined on input li
-ne 184.
-
 LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
-(Font)              scaled to size 11.52008pt on input line 215.
+(Font)              scaled to size 11.52008pt on input line 216.
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
-(Font)              scaled to size 10.59595pt on input line 215.
+(Font)              scaled to size 10.59595pt on input line 216.
 LaTeX Font Info:    Font shape `T1/phv/b/n' will be
-(Font)              scaled to size 10.59595pt on input line 215.
+(Font)              scaled to size 10.59595pt on input line 216.
 File: Exhaustive.png Graphic file (type png)
 <use Exhaustive.png>
-Package pdftex.def Info: Exhaustive.png  used on input line 220.
+Package pdftex.def Info: Exhaustive.png  used on input line 218.
 (pdftex.def)             Requested size: 244.82703pt x 108.40817pt.
 
-Overfull \hbox (6.75208pt too wide) in paragraph at lines 220--220
+Overfull \hbox (6.75208pt too wide) in paragraph at lines 218--218
 [][] 
  []
 
@@ -1738,56 +1728,86 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 File: Models.png Graphic file (type png)
 <use Models.png>
-Package pdftex.def Info: Models.png  used on input line 222.
+Package pdftex.def Info: Models.png  used on input line 220.
 (pdftex.def)             Requested size: 244.82513pt x 180.67505pt.
 
-Overfull \hbox (6.75018pt too wide) in paragraph at lines 222--222
+Overfull \hbox (6.75018pt too wide) in paragraph at lines 220--220
 [][] 
  []
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-
-[2 <./Assumptions.png>]
 File: Assumptions.png Graphic file (type png)
 <use Assumptions.png>
-Package pdftex.def Info: Assumptions.png  used on input line 224.
-(pdftex.def)             Requested size: 244.83022pt x 90.33934pt.
+Package pdftex.def Info: Assumptions.png  used on input line 222.
+(pdftex.def)             Requested size: 244.82289pt x 90.33372pt.
 
-Overfull \hbox (6.75526pt too wide) in paragraph at lines 224--224
+Overfull \hbox (6.74794pt too wide) in paragraph at lines 222--222
 [][] 
  []
 
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<out_sample.png, id=104, 274.02374pt x 123.96312pt>
+File: out_sample.png Graphic file (type png)
+<use out_sample.png>
+Package pdftex.def Info: out_sample.png  used on input line 224.
+(pdftex.def)             Requested size: 244.8295pt x 90.33722pt.
+
+Overfull \hbox (6.75455pt too wide) in paragraph at lines 224--224
+[][] 
+ []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 LaTeX Font Info:    Font shape `T1/mdbch/m/n' will be
-(Font)              scaled to size 9.60007pt on input line 228.
-(A2_report.bbl
+(Font)              scaled to size 9.60007pt on input line 227.
+
+Underfull \vbox (badness 1484) has occurred while \output is active []
+
+
+
+[2 <./Assumptions.png>] (A2_report.bbl
 LaTeX Font Info:    Font shape `T1/phv/m/n' will be
 (Font)              scaled to size 7.06396pt on input line 1.
+LaTeX Font Info:    Font shape `T1/phv/m/it' in size <8> not available
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 14.
+LaTeX Font Info:    Font shape `T1/phv/m/sl' will be
+(Font)              scaled to size 7.06396pt on input line 14.
 LaTeX Font Info:    Font shape `OT1/mdbch/m/n' will be
-(Font)              scaled to size 4.80003pt on input line 18.
+(Font)              scaled to size 4.80003pt on input line 15.
 LaTeX Font Info:    Font shape `OML/mdbch/m/it' will be
-(Font)              scaled to size 4.80003pt on input line 18.
+(Font)              scaled to size 4.80003pt on input line 15.
 LaTeX Font Info:    Font shape `OMS/mdbch/m/n' will be
-(Font)              scaled to size 4.80003pt on input line 18.
+(Font)              scaled to size 4.80003pt on input line 15.
 LaTeX Font Info:    Font shape `OMX/mdbch/m/n' will be
-(Font)              scaled to size 4.80003pt on input line 18.
+(Font)              scaled to size 4.80003pt on input line 15.
 LaTeX Font Info:    Font shape `OML/mdbch/m/n' will be
-(Font)              scaled to size 4.80003pt on input line 18.
+(Font)              scaled to size 4.80003pt on input line 15.
 LaTeX Font Info:    Font shape `MDA/mdbch/m/n' will be
-(Font)              scaled to size 4.80003pt on input line 18.
+(Font)              scaled to size 4.80003pt on input line 15.
 LaTeX Font Info:    Font shape `MDB/mdbch/m/n' will be
-(Font)              scaled to size 4.80003pt on input line 18.
-
-
+(Font)              scaled to size 4.80003pt on input line 15.
 )
 
-Package natbib Warning: There were undefined citations.
 
 
-
-[3] 
+- LAST -
+Extra skip:475.92725pt
+Left:725.45341pt/0.0pt
+Right:249.52617pt/0.0pt
+Split: 481.98979pt
+Output:481.98979pt
+Pageshrink: 0.0pt
+Pagestretch: 0.0pt
+@colht:725.45341pt
+FLUSHEND [output]: 481.98979pt
+FLUSHEND [leftcolumn badness]: 1000000
+FUSHEND [rightcolumn badness]: 0
+[3 <./out_sample.png>] 
 enddocument/afterlastpage: lastpage setting LastPage.
 (A2_report.aux)
  ***********
@@ -1798,27 +1818,27 @@ Package rerunfilecheck Info: File `A2_report.out' has not changed.
 (rerunfilecheck)             Checksum: 8616E3D169AA5417268698CFB0F53608;1532.
  ) 
 Here is how much of TeX's memory you used:
- 32050 strings out of 473702
- 588391 string characters out of 5719438
- 1010105 words of memory out of 5000000
- 54122 multiletter control sequences out of 15000+600000
- 643721 words of font info for 329 fonts, out of 8000000 for 9000
+ 32054 strings out of 473702
+ 588591 string characters out of 5719438
+ 1010158 words of memory out of 5000000
+ 54136 multiletter control sequences out of 15000+600000
+ 643603 words of font info for 322 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 117i,11n,121p,1008b,747s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,11n,121p,1008b,619s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/charter/bc
-hb8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/cha
-rter/bchr8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/bitst
-rea/charter/bchri8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/typ
-e1/public/lm/lmssbx10.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/t
-ype1/mathdesign/mdbch/md-chr7t.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTe
-X/fonts/type1/mathdesign/mdbch/md-chr7y.pfb><C:/Users/kirst/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/mathdesign/mdbch/md-chr8t.pfb><C:/Users/kirst/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/kirst/AppData
-/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvbo8a.pfb><C:/Users/kirst/App
-Data/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on A2_report.pdf (3 pages, 349472 bytes).
+hr8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/bitstrea/cha
+rter/bchri8a.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/lm/lmssbx10.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts/type1/ma
+thdesign/mdbch/md-chr7t.pfb><C:/Users/kirst/AppData/Local/Programs/MiKTeX/fonts
+/type1/mathdesign/mdbch/md-chr7y.pfb><C:/Users/kirst/AppData/Local/Programs/MiK
+TeX/fonts/type1/mathdesign/mdbch/md-chr8t.pfb><C:/Users/kirst/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/kirst/AppData/Local/
+Programs/MiKTeX/fonts/type1/urw/helvetic/uhvbo8a.pfb><C:/Users/kirst/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/kirst/AppData
+/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvro8a.pfb>
+Output written on A2_report.pdf (3 pages, 336533 bytes).
 PDF statistics:
- 170 PDF objects out of 1000 (max. 8388607)
+ 180 PDF objects out of 1000 (max. 8388607)
  20 named destinations out of 1000 (max. 500000)
- 83089 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 81046 words of extra memory for PDF output out of 89155 (max. 10000000)
 
