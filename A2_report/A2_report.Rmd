@@ -95,7 +95,7 @@ The R-squared value for the model is 0.7396, meaning that around 74% of the vari
 
 ### Out of sample data
 
-We have conducted a 10-fold cross validation where 90% of the data is trained and the remaining 10% is tested. In the output, the RMSE is 4.272, which is a measure of how close the fitted values are to the actual values (Bobitt, 2021), and the MAE is 3.558, which is a measure of the average of the absolute errors between the fitted and actual values (MathBlog, 2023). The relatively low numbers for both the RMSE and MAE signifies that the accuracy of the model is fairly high and that it is good for predicting the percentage Body Fat based on the predictors in the model. 
+We have conducted a 10-fold cross validation where 90% of the data is trained and the remaining 10% is tested. In the output, the RMSE is 4.272, which is a measure of how close the fitted values are to the actual values [@Bobitt2021], and the MAE is 3.558, which is a measure of the average of the absolute errors between the fitted and actual values [@MathBlog2023]. The relatively low numbers for both the RMSE and MAE signifies that the accuracy of the model is fairly high and that it is good for predicting the percentage Body Fat based on the predictors in the model. 
 
 ## Discussion
 
